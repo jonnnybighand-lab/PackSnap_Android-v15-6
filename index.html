@@ -1,10 +1,10 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <!-- PackSnap v16.3 iPhone -->
+  <!-- PackSnap v16.4 iPhone -->
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
-  <title>PackSnap — Storage Inventory &amp; Declutter Organizer (v16.3 iPhone)</title>
+  <title>PackSnap — Storage Inventory &amp; Declutter Organizer (v16.4 iPhone)</title>
   <meta name="theme-color" content="#4f46e5" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="mobile-web-app-capable" content="yes" />
@@ -794,7 +794,7 @@ body{padding-bottom:calc(74px + env(safe-area-inset-bottom))}
 #psTeachWizModal{z-index:116 !important}
 
 
-/* PackSnap v16.3 Focus / Blur BG Center Target Ring */
+/* PackSnap v16.4 Focus / Blur BG Center Target Ring */
 #tpFocusRing{
   position:absolute;left:50%;top:50%;width:52%;height:66%;
   transform:translate(-50%,-50%);border-radius:9999px;
@@ -829,7 +829,7 @@ body{padding-bottom:calc(74px + env(safe-area-inset-bottom))}
           </svg>
         </div>
         <div class="leading-tight">
-          <div class="flex items-center gap-1.5"><span class="font-bold text-base tracking-tight">PackSnap</span><span class="text-[10px] font-bold px-1.5 py-0.5 rounded-full bg-indigo-50 text-indigo-700 dark:bg-indigo-500/20 dark:text-indigo-200 border border-indigo-200/70 dark:border-indigo-500/30">v16.3 iPhone</span></div>
+          <div class="flex items-center gap-1.5"><span class="font-bold text-base tracking-tight">PackSnap</span><span class="text-[10px] font-bold px-1.5 py-0.5 rounded-full bg-indigo-50 text-indigo-700 dark:bg-indigo-500/20 dark:text-indigo-200 border border-indigo-200/70 dark:border-indigo-500/30">v16.4 iPhone</span></div>
           <div class="text-[11px] text-slate-500 dark:text-slate-400 hidden sm:block">Storage Inventory &amp; Declutter</div>
         </div>
       </button>
@@ -1889,27 +1889,25 @@ body{padding-bottom:calc(74px + env(safe-area-inset-bottom))}
     <div class="flex-1 overflow-y-auto p-3 sm:p-5">
       <div class="max-w-3xl mx-auto space-y-4">
         <!-- Camera Preview -->
-        <div class="relative rounded-2xl overflow-hidden border border-slate-700 bg-black flex items-center justify-center" style="min-height:220px;max-height:42vh">
-          <video id="tpVideo" playsinline muted autoplay class="w-full h-full object-cover" style="max-height:42vh"></video>
+        <div id="tpPreviewWrap" style="position:relative;width:100%;min-height:240px;height:38vh;max-height:360px;border-radius:16px;overflow:hidden;border:1px solid #334155;background:#000000">
+          <video id="tpVideo" playsinline muted autoplay style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover"></video>
           <div id="tpFlash" class="tp-flash"></div>
           <div id="tpConfirmBanner" aria-live="assertive"></div>
           <div id="tpFrameLockBadge"><span id="tpFrameLockDot"></span><span>Frame locked</span></div>
           <div id="tpFocusRing" class="hidden" aria-hidden="true"></div>
-          <div id="tpCamPlaceholder" class="text-center p-6 text-slate-400 text-sm">
-            Camera preview appears here when you tap <strong>Start Tripod Mode</strong>.
+          <div id="tpCamPlaceholder" style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;padding:24px;text-align:center;color:#94a3b8;font-size:14px;line-height:1.45;pointer-events:none;z-index:5">
+            <span>Camera preview appears here when you tap <strong>Start Tripod Mode</strong>.</span>
           </div>
-          <div class="absolute top-2.5 left-2.5 flex items-center gap-1.5 flex-wrap">
-            <span id="tpListeningBadge" class="text-xs font-bold px-2.5 py-1 rounded-full bg-slate-900/85 text-slate-300 border border-slate-700">Mic Off</span>
-          </div>
-          <button id="tpFlipCamBtn" type="button" data-facing="environment" class="absolute top-2.5 right-2.5 h-10 px-3.5 rounded-xl bg-slate-900/90 hover:bg-slate-800 text-xs font-bold border border-slate-500 text-white shadow-md">🔄 Flip: Back</button>
+          <span id="tpListeningBadge" style="position:absolute;top:10px;left:10px;z-index:20;display:inline-flex;align-items:center;padding:6px 11px;border-radius:9999px;font-size:12px;font-weight:700;background:rgba(15,23,42,0.88);color:#cbd5e1;border:1px solid #475569;box-shadow:0 2px 8px rgba(0,0,0,0.35)">Mic Off</span>
+          <button id="tpFlipCamBtn" type="button" data-facing="environment" style="position:absolute;top:10px;right:10px;z-index:20;display:inline-flex;align-items:center;justify-content:center;height:40px;padding:0 14px;border-radius:12px;background:rgba(15,23,42,0.92);color:#ffffff;font-size:13px;font-weight:700;border:1px solid #64748b;box-shadow:0 2px 10px rgba(0,0,0,0.45);cursor:pointer;white-space:nowrap">🔄 Flip: Back</button>
         </div>
 
         <!-- Primary One-Tap Controls -->
         <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-2.5">
-          <button id="tpStartStopBtn" type="button" class="flex-1 h-14 px-5 rounded-2xl font-bold text-lg text-white shadow-lg transition-colors flex items-center justify-center gap-2" style="background:#059669" data-running="false">
+          <button id="tpStartStopBtn" type="button" class="flex-1 rounded-2xl font-bold text-lg text-white shadow-lg transition-colors flex items-center justify-center gap-2" style="background:#059669;min-height:56px;padding:0 20px;cursor:pointer" data-running="false">
             <span id="tpStartStopLabel">Start Tripod Mode</span>
           </button>
-          <button id="tpManualSnapBtn" type="button" class="h-14 px-5 rounded-2xl bg-amber-500 hover:bg-amber-600 text-white font-bold text-base shrink-0">Snap Now</button>
+          <button id="tpManualSnapBtn" type="button" class="rounded-2xl bg-amber-500 hover:bg-amber-600 text-white font-bold text-base shrink-0" style="min-height:56px;padding:0 20px;cursor:pointer">Snap Now</button>
         </div>
 
         <!-- Big Safari / iOS Resume Listening Button (shown when paused/blocked while running) -->
@@ -1934,6 +1932,7 @@ body{padding-bottom:calc(74px + env(safe-area-inset-bottom))}
             <button id="tpTestVoiceBtn" type="button" class="tp-toggle-chip" data-on="false">🔊 Test Voice</button>
             <button id="tpToggleFlashBtn" type="button" class="tp-toggle-chip" data-on="true">⚡ Flash: ON</button>
             <button id="tpToggleFocusBlurBtn" type="button" class="tp-toggle-chip" data-on="false">🎯 Focus / Blur BG</button>
+            <button id="tpFlipCamRowBtn" type="button" class="tp-toggle-chip" data-on="false">🔄 Flip: Back</button>
           </div>
         </div>
 
@@ -8812,12 +8811,17 @@ body{padding-bottom:calc(74px + env(safe-area-inset-bottom))}
       }
 
       function updateTpFlipBtnLabel(facing) {
-        const btn = document.getElementById('tpFlipCamBtn');
-        if (!btn) return;
         const isFront = facing === 'user';
-        btn.dataset.facing = isFront ? 'user' : 'environment';
-        btn.textContent = isFront ? '🔄 Flip: Front' : '🔄 Flip: Back';
-        btn.setAttribute('aria-label', isFront ? 'Using front camera. Tap to switch to back camera.' : 'Using back camera. Tap to switch to front camera.');
+        const label = isFront ? '🔄 Flip: Front' : '🔄 Flip: Back';
+        const aria = isFront ? 'Using front camera. Tap to switch to back camera.' : 'Using back camera. Tap to switch to front camera.';
+        ['tpFlipCamBtn', 'tpFlipCamRowBtn'].forEach(id => {
+          const btn = document.getElementById(id);
+          if (!btn) return;
+          btn.dataset.facing = isFront ? 'user' : 'environment';
+          btn.textContent = label;
+          btn.setAttribute('aria-label', aria);
+          if (id === 'tpFlipCamRowBtn') btn.dataset.on = isFront ? 'true' : 'false';
+        });
       }
 
       async function startTpCamera(isFlipAttempt = false) {
@@ -8858,7 +8862,7 @@ body{padding-bottom:calc(74px + env(safe-area-inset-bottom))}
             video.srcObject = tpStream;
             await video.play().catch(() => {});
           }
-          if (ph) ph.classList.add('hidden');
+          if (ph) { ph.classList.add('hidden'); ph.style.display = 'none'; }
           if (isFlipAttempt && fb) {
             fb.textContent = usedFallback
               ? 'Only one camera detected — kept active camera.'
@@ -8880,7 +8884,7 @@ body{padding-bottom:calc(74px + env(safe-area-inset-bottom))}
         const video = document.getElementById('tpVideo');
         if (video) video.srcObject = null;
         const ph = document.getElementById('tpCamPlaceholder');
-        if (ph) ph.classList.remove('hidden');
+        if (ph) { ph.classList.remove('hidden'); ph.style.display = 'flex'; }
       }
 
       function updateTpMicBadge(stateText, active) {
@@ -9101,7 +9105,7 @@ body{padding-bottom:calc(74px + env(safe-area-inset-bottom))}
       });
       document.getElementById('tpManualSnapBtn').addEventListener('click', () => saveTpItem('', tpActiveBoxId));
       document.getElementById('tpResumeMicBtn').addEventListener('click', () => startTpRecognition());
-      document.getElementById('tpFlipCamBtn').addEventListener('click', async () => {
+      async function handleTpFlipCamera() {
         tpFacing = tpFacing === 'environment' ? 'user' : 'environment';
         updateTpFlipBtnLabel(tpFacing);
         if (tpRunning) {
@@ -9110,7 +9114,24 @@ body{padding-bottom:calc(74px + env(safe-area-inset-bottom))}
           const fb = document.getElementById('tpFeedbackLine');
           if (fb) fb.textContent = `Camera set to ${tpFacing === 'user' ? 'Front' : 'Back'} — tap Start Tripod Mode to preview.`;
         }
-      });
+      }
+      document.getElementById('tpFlipCamBtn').addEventListener('click', handleTpFlipCamera);
+      const tpFlipRowBtn = document.getElementById('tpFlipCamRowBtn');
+      if (tpFlipRowBtn) tpFlipRowBtn.addEventListener('click', handleTpFlipCamera);
+
+      const tpFocusBtn = document.getElementById('tpToggleFocusBlurBtn');
+      if (tpFocusBtn) {
+        tpFocusBtn.addEventListener('click', () => {
+          tpFocusBlurOn = !tpFocusBlurOn;
+          tpFocusBtn.dataset.on = tpFocusBlurOn ? 'true' : 'false';
+          const ring = document.getElementById('tpFocusRing');
+          if (ring) ring.classList.toggle('hidden', !tpFocusBlurOn);
+          const fb = document.getElementById('tpFeedbackLine');
+          if (fb) fb.textContent = tpFocusBlurOn
+            ? 'Focus / Blur BG ON — keep the item inside the center ring.'
+            : 'Focus / Blur BG OFF — full sharp frame.';
+        });
+      }
       document.getElementById('tpTargetBoxSelect').addEventListener('change', e => {
         tpActiveBoxId = e.target.value;
         hideMissingBoxPrompt();
@@ -9248,7 +9269,7 @@ body{padding-bottom:calc(74px + env(safe-area-inset-bottom))}
         <div>
           <div class="flex items-center gap-2">
             <h2 class="text-base font-extrabold text-slate-900 dark:text-white">PackSnap Quick Guide</h2>
-            <span class="text-[10px] font-bold px-1.5 py-0.5 rounded bg-brand-50 dark:bg-indigo-500/20 text-brand-700 dark:text-indigo-200">v16.3 iPhone</span>
+            <span class="text-[10px] font-bold px-1.5 py-0.5 rounded bg-brand-50 dark:bg-indigo-500/20 text-brand-700 dark:text-indigo-200">v16.4 iPhone</span>
           </div>
           <p class="text-[11px] text-slate-500 dark:text-slate-400">100% offline plain-English instructions &amp; cheat sheet</p>
         </div>
@@ -9256,13 +9277,13 @@ body{padding-bottom:calc(74px + env(safe-area-inset-bottom))}
       </div>
       <div class="p-4 overflow-y-auto space-y-2.5">
         <div class="p-3 rounded-xl bg-indigo-50 dark:bg-indigo-950/50 border border-indigo-200 dark:border-indigo-800/70 text-xs text-indigo-900 dark:text-indigo-100">
-          <strong>Your Build: v16.3 iPhone (Safari)</strong> — Tuned with <code>webkitSpeechRecognition</code>, a large <strong>Tap to Speak / Resume</strong> bar if Safari pauses listening, <code>audio/mp4</code> voice memos, inline camera safety (<code>playsinline muted</code>), and iOS notch/home-bar safe-area padding.
+          <strong>Your Build: v16.4 iPhone (Safari)</strong> — Tuned with <code>webkitSpeechRecognition</code>, a large <strong>Tap to Speak / Resume</strong> bar if Safari pauses listening, <code>audio/mp4</code> voice memos, inline camera safety (<code>playsinline muted</code>), and iOS notch/home-bar safe-area padding.
         </div>
 
         <details data-help-sec="home">
           <summary>Home Screen Map</summary>
           <div class="ps-help-body space-y-1.5">
-            <p>• Use the 4-tab bottom bar (<strong>Boxes</strong>, <strong>Capture</strong>, <strong>Notes</strong>, <strong>Tools</strong>). Check the top badge (<strong>v16.3 iPhone</strong>) and the save pill: <strong>Saving…</strong> / <strong>Saved on device</strong>.</p>
+            <p>• Use the 4-tab bottom bar (<strong>Boxes</strong>, <strong>Capture</strong>, <strong>Notes</strong>, <strong>Tools</strong>). Check the top badge (<strong>v16.4 iPhone</strong>) and the save pill: <strong>Saving…</strong> / <strong>Saved on device</strong>.</p>
             <p>• Use <strong>Quick Snap</strong> for instant camera capture, <strong>Tripod Mode</strong> for hands-free voice packing, <strong>Scan Items</strong> for multi-photo/video scanning, and <strong>New Box</strong> to create storage bins.</p>
             <p>• Tap <strong>Backup</strong> in the top header anytime to download a JSON backup file.</p>
           </div>
@@ -9413,7 +9434,7 @@ body{padding-bottom:calc(74px + env(safe-area-inset-bottom))}
       </button>
 
       <button id="v15CapTripod" type="button" class="v15-capture-card">
-        <div class="w-14 h-14 rounded-2xl bg-teal-600 text-white flex items-center justify-center shrink-0 shadow-sm">
+        <div class="w-14 h-14 rounded-2xl text-white flex items-center justify-center shrink-0 shadow-sm" style="background:#0d9488;color:#ffffff">
           <svg class="w-7 h-7" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
             <path stroke-linecap="round" stroke-linejoin="round" d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"/>
             <path stroke-linecap="round" stroke-linejoin="round" d="M19 10v2a7 7 0 0 1-14 0v-2M12 19v4M8 23h8"/>
@@ -9427,7 +9448,7 @@ body{padding-bottom:calc(74px + env(safe-area-inset-bottom))}
 
             <div class="v162-two-grid">
         <button id="v162IdentifyBtn" type="button" class="v162-big-btn">
-          <div class="w-12 h-12 rounded-2xl bg-violet-600 text-white flex items-center justify-center text-xl shadow-sm">🔍</div>
+          <div class="w-12 h-12 rounded-2xl text-white flex items-center justify-center text-xl shadow-sm" style="background:#7c3aed;color:#ffffff">🔍</div>
           <div class="text-sm font-extrabold text-slate-900 dark:text-white leading-tight">Identify Offline</div>
           <div class="text-[11px] text-slate-500 dark:text-slate-400">No AI · Zero signal</div>
         </button>
@@ -10151,5 +10172,24 @@ body{padding-bottom:calc(74px + env(safe-area-inset-bottom))}
     </div>
   </div>
 
+<script>
+      // PackSnap v16.4: Ensure Capture tab Offline Match & Teach Item buttons are always wired after DOM elements exist
+      (function wireLateV16Buttons() {
+        const idBtn = document.getElementById('v162IdentifyBtn');
+        if (idBtn && !idBtn.dataset.v164Wired) {
+          idBtn.dataset.v164Wired = '1';
+          idBtn.addEventListener('click', () => {
+            if (window.psOpenOfflineMatch) window.psOpenOfflineMatch('', null);
+          });
+        }
+        const teachBtn = document.getElementById('v162TeachBtn');
+        if (teachBtn && !teachBtn.dataset.v164Wired) {
+          teachBtn.dataset.v164Wired = '1';
+          teachBtn.addEventListener('click', () => {
+            if (window.psOpenTeachWizard) window.psOpenTeachWizard({});
+          });
+        }
+      })();
+</script>
 </body>
 </html>

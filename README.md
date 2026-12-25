@@ -1,6 +1,6 @@
-# PackSnap v16.3 (4-Tab Edition) — User Manual & Quick-Reference Cheat Sheet
+# PackSnap v16.4 (4-Tab Edition) — User Manual & Quick-Reference Cheat Sheet
 
-PackSnap v16.3 is a clean, thumb-friendly **4-tab redesign** of your private, single-file storage inventory, declutter organizer, and notebook app (`index.html`). All of your boxes, items, photos, Snap Notes, and voice memos save directly on your device using the **exact same database and JSON backup format as v14.6**, so you can try v16.3 alongside your working v14.6 fallback anytime.
+PackSnap v16.4 is a clean, thumb-friendly **4-tab redesign** of your private, single-file storage inventory, declutter organizer, and notebook app (`index.html`). All of your boxes, items, photos, Snap Notes, and voice memos save directly on your device using the **exact same database and JSON backup format as v14.6**, so you can try v16.4 alongside your working v14.6 fallback anytime.
 
 ---
 
@@ -19,9 +19,9 @@ PackSnap v16.3 is a clean, thumb-friendly **4-tab redesign** of your private, si
 
 ## 2. Android vs. iPhone Build Summary
 
-| Feature | **`v16.3 Android`** (`packsnap-android-v16.3-4tab.zip`) | **`v16.3 iPhone`** (`packsnap-iphone-v16.3-4tab.zip`) |
+| Feature | **`v16.4 Android`** (`packsnap-android-v16.4-4tab.zip`) | **`v16.4 iPhone`** (`packsnap-iphone-v16.4-4tab.zip`) |
 | --- | --- | --- |
-| **Header badge** | `v16.3 Android` | `v16.3 iPhone` |
+| **Header badge** | `v16.4 Android` | `v16.4 iPhone` |
 | **Best browser** | Android Chrome (great for a dedicated tripod phone) | iPhone Safari |
 | **Tripod Mode mic** | Continuous auto-restart after pauses & transient errors | `webkitSpeechRecognition` with one gentle auto-restart + big **Tap to Speak / Resume** bar |
 | **Screen awake** | Screen Wake Lock enabled automatically while Tripod Mode is open | Wake Lock where supported + `playsinline muted` inline camera previews |
@@ -57,7 +57,7 @@ Tap **`🔊 Test Voice`** inside Tripod Mode first to confirm your phone speaker
 
 ---
 
-## 5. Auto-Save, Backups & Switching Between v14.6 ↔ v16.3 / Android ↔ iPhone
+## 5. Auto-Save, Backups & Switching Between v14.6 ↔ v16.4 / Android ↔ iPhone
 
 - **Same format as v14.6:** IndexedDB (`packsnap_db`), `localStorage` fallback, `notebookPages`, and JSON Backup / Safe Merge are **100% identical**.
 - **Moving or merging data:** Open **Tools → Backup (JSON)** on one phone/site, open that `.json` file on the other, and tap **Tools → Import / Merge Backup (JSON)** → **Merge with Current Data (Recommended)**.
@@ -67,9 +67,9 @@ Tap **`🔊 Test Voice`** inside Tripod Mode first to confirm your phone speaker
 
 ## 6. Uploading to GitHub / Cloudflare Pages
 
-1. Unzip **`packsnap-android-v16.3-4tab.zip`** or **`packsnap-iphone-v16.3-4tab.zip`**.
+1. Unzip **`packsnap-android-v16.4-4tab.zip`** or **`packsnap-iphone-v16.4-4tab.zip`**.
 2. Upload lowercase **`index.html`** and **`README.md`** right at the root of your repo (no subfolders).
-3. Wait **~30 seconds** for Cloudflare Pages to deploy, then refresh your phone and confirm **`v16.3 Android`** or **`v16.3 iPhone`** in the top bar.
+3. Wait **~30 seconds** for Cloudflare Pages to deploy, then refresh your phone and confirm **`v16.4 Android`** or **`v16.4 iPhone`** in the top bar.
 4. Keep **one consistent URL per phone** so saved data stays in one place.
 
 ---
@@ -84,7 +84,7 @@ Try matching items **100% offline on your phone** with zero internet, zero API k
 - **`⭐ Known Item` priority:** Open any saved item's Edit screen and check **`⭐ Known Item`** to give tricky repeat parts/tools a boost in offline matches.
 - **Best-results tip:** A **plain background** and **similar camera angle** give the highest offline match score!
 
-> This is a **separate trial build** (`v16.3`). Your **v14.6** and **v15.6** zip files remain completely untouched and share the exact same **JSON Backup / Safe Merge** format.
+> This is a **separate trial build** (`v16.4`). Your **v14.6** and **v15.6** zip files remain completely untouched and share the exact same **JSON Backup / Safe Merge** format.
 
 ---
 
@@ -103,7 +103,7 @@ Try matching items **100% offline on your phone** with zero internet, zero API k
 
 ---
 
-## Easy 2-Step `Teach Item` Wizard (v16.3)
+## Easy 2-Step `Teach Item` Wizard (v16.4)
 
 On the **`Capture`** tab, tap **`🎯 Teach Item`** (right next to **`🔍 Identify Offline`**):
 1. **Take 1 to 5 photos** (only 1 photo required!) and tap **`Next → Name It`**.
@@ -112,10 +112,17 @@ On the **`Capture`** tab, tap **`🎯 Teach Item`** (right next to **`🔍 Ident
 
 ---
 
-## What's New in PackSnap v16.3
+## What's New in PackSnap v16.4
 - **New `"shoot"` Voice Triggers:** Say **`"shoot"`**, **`"shot"`**, **`"click"`**, or **`"pic"`** (e.g., *"shoot"*, *"shoot wrench"*, *"shoot wrench to box 2, used, sell"*) right inside Tripod Mode.
 - **`🎯 Focus / Blur BG` Toggle (100% Offline):** Tap **`🎯 Focus / Blur BG`** inside Tripod Mode to show a dashed center target ring—captured photos keep the center object sharp while softly blurring messy shop/barn backgrounds!
 - **Always-On Shutter Flash (`⚡ Flash: ON`):** Bright full-screen white shutter flash + chime fires on every **Tripod Mode**, **Quick Snap**, **Teach Item**, and **Identify Offline** capture (Android Chrome also pulses the real back LED torch for ~220ms when supported; iPhone Safari restricts web apps from firing the real back LED flash, so iPhone uses the screen shutter flash + chime).
 
 
 - **Flip Camera (`🔄 Flip: Back` / `Flip: Front`)** — Clear one-tap button in **Tripod Mode** and the **Live Camera** preview showing which lens is active, safely stopping the previous stream before switching, and gracefully falling back on single-camera devices. (In **Teach Item** and **Identify Offline**, your phone's native camera app opens with its built-in flip button.)
+
+### Fixed in v16.4 (Caught by Headless Mobile Browser E2E Testing)
+- **Tripod Mode `🔄 Flip: Back` / `Flip: Front` button layout fixed** — Now pinned cleanly in the **top-right corner** of the camera preview (never overlapping `Mic Off` / `Listening`!) AND mirrored as a quick-tap pill in the controls row right below `Snap Now`.
+- **Big `Start Tripod Mode` button height fixed** — Matches `Snap Now` height cleanly on phones.
+- **Capture tab `Tripod Mode` & `Identify Offline` icons visible** — Added explicit teal/violet background colors so they never blend into white cards.
+- **`🎯 Focus / Blur BG` toggle wired up** — Tapping it turns the dashed center target ring ON/OFF and enables on-device background blur on capture.
+- **`Identify Offline` & `Teach Item` buttons wired reliably** — Fixed script-load ordering so both buttons open their modals immediately on first tap.
