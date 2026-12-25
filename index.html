@@ -1,10 +1,10 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <!-- PackSnap v16.6 iPhone -->
+  <!-- PackSnap v16.7 iPhone -->
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
-  <title>PackSnap — Storage Inventory &amp; Declutter Organizer (v16.6 iPhone)</title>
+  <title>PackSnap — Storage Inventory &amp; Declutter Organizer (v16.7 iPhone)</title>
   <meta name="theme-color" content="#4f46e5" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="mobile-web-app-capable" content="yes" />
@@ -794,7 +794,7 @@ body{padding-bottom:calc(74px + env(safe-area-inset-bottom))}
 #psTeachWizModal{z-index:116 !important}
 
 
-/* PackSnap v16.6 Focus / Blur BG Center Target Ring */
+/* PackSnap v16.7 Focus / Blur BG Center Target Ring */
 #tpFocusRing{
   position:absolute;left:50%;top:50%;width:52%;height:66%;
   transform:translate(-50%,-50%);border-radius:9999px;
@@ -833,7 +833,7 @@ body{padding-bottom:calc(74px + env(safe-area-inset-bottom))}
           </svg>
         </div>
         <div class="leading-tight">
-          <div class="flex items-center gap-1.5"><span class="font-bold text-base tracking-tight">PackSnap</span><span class="text-[10px] font-bold px-1.5 py-0.5 rounded-full bg-indigo-50 text-indigo-700 dark:bg-indigo-500/20 dark:text-indigo-200 border border-indigo-200/70 dark:border-indigo-500/30">v16.6 iPhone</span></div>
+          <div class="flex items-center gap-1.5"><span class="font-bold text-base tracking-tight">PackSnap</span><span class="text-[10px] font-bold px-1.5 py-0.5 rounded-full bg-indigo-50 text-indigo-700 dark:bg-indigo-500/20 dark:text-indigo-200 border border-indigo-200/70 dark:border-indigo-500/30">v16.7 iPhone</span></div>
           <div class="text-[11px] text-slate-500 dark:text-slate-400 hidden sm:block">Storage Inventory &amp; Declutter</div>
         </div>
       </button>
@@ -1403,7 +1403,7 @@ body{padding-bottom:calc(74px + env(safe-area-inset-bottom))}
       <div class="p-4">
         <div id="liveVideoWrapper" class="hidden">
           <div class="relative rounded-xl overflow-hidden bg-black aspect-[4/3] mb-3">
-            <video id="liveVideoEl" autoplay playsinline muted class="w-full h-full object-cover"></video>
+            <video id="liveVideoEl" autoplay playsinline webkit-playsinline muted class="w-full h-full object-cover"></video>
           </div>
           <div class="flex gap-2">
             <button id="captureLiveFrameBtn" type="button" class="flex-1 h-12 rounded-xl bg-brand-600 hover:bg-brand-700 text-white font-semibold text-sm flex items-center justify-center gap-2">
@@ -1558,9 +1558,10 @@ body{padding-bottom:calc(74px + env(safe-area-inset-bottom))}
         <div id="editItemVoiceNoteWrap" class="hidden p-2.5 rounded-xl border border-purple-200 dark:border-purple-800/60 space-y-2" style="background:rgba(168,85,247,0.08)">
           <div class="flex items-center justify-between gap-2">
             <span class="text-xs font-bold text-purple-800 dark:text-purple-200">🎙 Attached Voice Note</span>
-            <button id="editItemDeleteVoiceNoteBtn" type="button" class="text-[11px] font-bold px-2.5 py-1 rounded-lg bg-rose-50 dark:bg-rose-950/50 text-rose-700 dark:text-rose-300 border border-rose-200 dark:border-rose-800">Delete Audio</button>
+            <div style="display:flex;gap:6px;flex-wrap:wrap"><button id="editItemTranscribeBtn" type="button" style="font-size:11px;font-weight:700;padding:4px 9px;border-radius:8px;border:1px solid #c084fc;background:#ffffff;color:#6b21a8;cursor:pointer">Transcribe Audio</button><button id="editItemDeleteVoiceNoteBtn" type="button" class="text-[11px] font-bold px-2.5 py-1 rounded-lg bg-rose-50 dark:bg-rose-950/50 text-rose-700 dark:text-rose-300 border border-rose-200 dark:border-rose-800">Delete Audio</button></div>
           </div>
           <audio id="editItemVoiceNoteAudio" controls preload="none" class="w-full h-9"></audio>
+          <div id="editItemTranscribeStatus" style="display:none;font-size:11px;font-weight:600;color:#6b21a8"></div>
         </div>
         <label class="flex items-center gap-2.5 p-2.5 rounded-xl bg-amber-50/70 dark:bg-amber-950/30 border border-amber-200/70 dark:border-amber-800/50 cursor-pointer">
           <input id="editItemKnownCheck" type="checkbox" class="w-4 h-4 accent-amber-500" />
@@ -1853,7 +1854,7 @@ body{padding-bottom:calc(74px + env(safe-area-inset-bottom))}
   </div>
 
 
-  <!-- MODAL: Unsorted Inbox Item Detail Sheet (v16.6) -->
+  <!-- MODAL: Unsorted Inbox Item Detail Sheet (v16.7) -->
   <div id="inboxDetailModal" class="hidden fixed inset-0 bg-slate-950/75 backdrop-blur-sm flex items-center justify-center p-3" style="z-index:85">
     <div style="background:#ffffff;border-radius:20px;width:100%;max-width:440px;max-height:90vh;display:flex;flex-direction:column;overflow:hidden;box-shadow:0 20px 50px rgba(0,0,0,0.45);border:1px solid #e2e8f0" class="dark:bg-slate-900 dark:border-slate-700">
       <div style="display:flex;align-items:center;justify-content:space-between;padding:12px 16px;border-bottom:1px solid #e2e8f0" class="dark:border-slate-800">
@@ -1875,7 +1876,7 @@ body{padding-bottom:calc(74px + env(safe-area-inset-bottom))}
         <div id="idDetailAudioWrap" style="display:none;padding:10px;border-radius:12px;background:#f3e8ff;border:1px solid #d8b4fe;flex-direction:column;gap:6px">
           <div style="display:flex;align-items:center;justify-content:space-between;gap:8px">
             <span style="font-size:12px;font-weight:700;color:#6b21a8">🎙 Attached Voice Note</span>
-            <button id="idDetailDelAudioBtn" type="button" style="font-size:11px;font-weight:700;padding:4px 8px;border-radius:8px;border:1px solid #fecdd3;background:#fff1f2;color:#be123c;cursor:pointer">Delete Audio</button>
+            <div style="display:flex;gap:6px;flex-wrap:wrap"><button id="idDetailTranscribeBtn" type="button" style="font-size:11px;font-weight:700;padding:4px 8px;border-radius:8px;border:1px solid #c084fc;background:#ffffff;color:#6b21a8;cursor:pointer">Transcribe Audio</button><button id="idDetailDelAudioBtn" type="button" style="font-size:11px;font-weight:700;padding:4px 8px;border-radius:8px;border:1px solid #fecdd3;background:#fff1f2;color:#be123c;cursor:pointer">Delete Audio</button></div>
           </div>
           <audio id="idDetailAudioEl" controls preload="none" style="width:100%;height:34px"></audio>
         </div>
@@ -1890,7 +1891,7 @@ body{padding-bottom:calc(74px + env(safe-area-inset-bottom))}
         </div>
         <div style="display:flex;gap:8px">
           <button id="idDetailScanBtn" type="button" style="flex:1;height:40px;border-radius:12px;border:none;background:#4f46e5;color:#ffffff;font-size:12px;font-weight:800;cursor:pointer">Scan &amp; Assign (AI)</button>
-          <button id="idDetailDeleteBtn" type="button" style="height:40px;padding:0 14px;border-radius:12px;border:1px solid #fecdd3;background:#fff1f2;color:#be123c;font-size:12px;font-weight:800;cursor:pointer">Delete</button>
+          <button id="idDetailShareBtn" type="button" style="height:40px;padding:0 12px;border-radius:12px;border:1px solid #cbd5e1;background:#f8fafc;color:#0f172a;font-size:12px;font-weight:800;cursor:pointer">Share</button><button id="idDetailDeleteBtn" type="button" style="height:40px;padding:0 14px;border-radius:12px;border:1px solid #fecdd3;background:#fff1f2;color:#be123c;font-size:12px;font-weight:800;cursor:pointer">Delete</button>
         </div>
       </div>
     </div>
@@ -1950,7 +1951,7 @@ body{padding-bottom:calc(74px + env(safe-area-inset-bottom))}
       <div class="max-w-3xl mx-auto space-y-4">
         <!-- Camera Preview -->
         <div id="tpPreviewWrap" style="position:relative;width:100%;min-height:240px;height:38vh;max-height:360px;border-radius:16px;overflow:hidden;border:1px solid #334155;background:#000000">
-          <video id="tpVideo" playsinline muted autoplay style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover"></video>
+          <video id="tpVideo" playsinline webkit-playsinline muted autoplay style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover"></video>
           <div id="tpFlash" class="tp-flash"></div>
           <div id="tpConfirmBanner" aria-live="assertive"></div>
           <div id="tpFrameLockBadge"><span id="tpFrameLockDot"></span><span>Frame locked</span></div>
@@ -2032,7 +2033,7 @@ body{padding-bottom:calc(74px + env(safe-area-inset-bottom))}
         <div class="flex items-center gap-1.5 shrink-0">
           <button type="button" data-open-help="notes" class="ps-help-btn" title="Snap Notes help" aria-label="Snap Notes help">?</button>
           <button id="snToggleListBtn" type="button" class="h-9 px-3 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-xs font-semibold">All Pages</button>
-          <button id="snNewPageBtn" type="button" class="h-9 px-3 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold">+ New</button>
+          <button id="snExportAllBtn" type="button" style="height:36px;padding:0 10px;border-radius:10px;border:1px solid #cbd5e1;background:#f8fafc;color:#0f172a;font-size:11px;font-weight:700;cursor:pointer">Export All</button><button id="snNewPageBtn" type="button" class="h-9 px-3 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold">+ New</button>
           <button type="button" data-go-home="1" class="ps-home-btn" title="Back to Home screen" aria-label="Go to Home screen">🏠 Home</button> <button id="closeSnapNotesModalBtn" type="button" class="tap-target flex items-center justify-center rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800" aria-label="Close Snap Notes">
             <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" d="M18 6 6 18M6 6l12 12" /></svg>
           </button>
@@ -2092,6 +2093,7 @@ body{padding-bottom:calc(74px + env(safe-area-inset-bottom))}
               </button></div>
             </div>
             <textarea id="snPageBodyInput" class="sn-notebook-area" placeholder="Write ideas, receipt totals, checklists, or notes from today... (auto-saves as you type)"></textarea>
+            <div id="snShareExportRow" style="display:flex;flex-wrap:wrap;gap:6px;margin-top:8px"><button id="snSharePageBtn" type="button" style="height:32px;padding:0 10px;border-radius:9px;border:none;background:#4f46e5;color:#ffffff;font-size:11px;font-weight:700;cursor:pointer">Share</button><button id="snCopyPageBtn" type="button" style="height:32px;padding:0 10px;border-radius:9px;border:1px solid #cbd5e1;background:#ffffff;color:#0f172a;font-size:11px;font-weight:700;cursor:pointer">Copy</button><button id="snSaveTxtBtn" type="button" style="height:32px;padding:0 10px;border-radius:9px;border:1px solid #cbd5e1;background:#ffffff;color:#0f172a;font-size:11px;font-weight:700;cursor:pointer">Save .txt</button><button id="snSaveDocBtn" type="button" style="height:32px;padding:0 10px;border-radius:9px;border:1px solid #a5b4fc;background:#eef2ff;color:#3730a3;font-size:11px;font-weight:700;cursor:pointer">Save Doc (.html)</button></div>
           </div>
 
           <!-- Attached Photos -->
@@ -2186,7 +2188,7 @@ body{padding-bottom:calc(74px + env(safe-area-inset-bottom))}
       <div class="p-4 space-y-3">
         <div id="labelScannerVideoWrap" class="hidden">
           <div class="relative rounded-xl overflow-hidden bg-black aspect-[4/3]">
-            <video id="labelScannerVideo" autoplay playsinline muted class="w-full h-full object-cover"></video>
+            <video id="labelScannerVideo" autoplay playsinline webkit-playsinline muted class="w-full h-full object-cover"></video>
             <div class="absolute inset-0 pointer-events-none flex items-center justify-center">
               <div style="width:68%;height:48%;border:2px solid rgba(255,255,255,0.85);border-radius:12px"></div>
             </div>
@@ -6567,7 +6569,7 @@ body{padding-bottom:calc(74px + env(safe-area-inset-bottom))}
         updateInboxSelectedBtn();
       }
 
-      // Unsorted Inbox Detail Sheet Controller (v16.6)
+      // Unsorted Inbox Detail Sheet Controller (v16.7)
       let activeInboxDetailId = null;
       let idDetailRec = null;
       let idDetailStream = null;
@@ -7788,10 +7790,42 @@ body{padding-bottom:calc(74px + env(safe-area-inset-bottom))}
                   <span class="tabular-nums">${esc(formatInboxTime(am.createdAt))}</span>
                 </div>
                 <audio controls preload="metadata" src="${esc(am.dataUrl)}" class="w-full" style="height:34px"></audio>
+                <div style="display:flex;gap:6px;flex-wrap:wrap;padding-top:2px">
+                  <button type="button" class="sn-transcribe-audio-btn" data-amid="${esc(am.id)}" style="font-size:11px;font-weight:700;padding:3px 8px;border-radius:7px;border:1px solid #c084fc;background:#f3e8ff;color:#6b21a8;cursor:pointer">Transcribe Audio</button>
+                  <button type="button" class="sn-dl-audio-btn" data-amid="${esc(am.id)}" style="font-size:11px;font-weight:700;padding:3px 8px;border-radius:7px;border:1px solid #cbd5e1;background:#ffffff;color:#334155;cursor:pointer">Download Audio</button>
+                </div>
               </div>
               <button type="button" class="sn-del-audio-btn w-8 h-8 rounded-lg text-rose-500 hover:bg-rose-50 dark:hover:bg-rose-950/40 font-bold shrink-0 flex items-center justify-center" data-amid="${esc(am.id)}" aria-label="Delete voice memo">&times;</button>
             </div>
           `).join('');
+          audioList.querySelectorAll('.sn-transcribe-audio-btn').forEach(btn => {
+            btn.addEventListener('click', async () => {
+              const am = (page.audioMemos || []).find(x => x.id === btn.dataset.amid);
+              if (!am || !am.dataUrl) return;
+              const origTxt = btn.textContent;
+              btn.disabled = true;
+              btn.textContent = 'Transcribing…';
+              const res = await window.psTranscribeAudioDataUrl(am.dataUrl, am.mime || 'audio/mp4');
+              btn.disabled = false;
+              btn.textContent = origTxt;
+              if (!res.ok) {
+                showToast(res.message || 'Could not transcribe audio.', 'error');
+                return;
+              }
+              page.body = page.body ? `${page.body.trimEnd()}\n${res.text}` : res.text;
+              page.updatedAt = new Date().toISOString();
+              await persistData();
+              renderSnapNotesModal();
+              showToast('Voice memo transcribed into note!');
+            });
+          });
+          audioList.querySelectorAll('.sn-dl-audio-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+              const am = (page.audioMemos || []).find(x => x.id === btn.dataset.amid);
+              if (!am || !am.dataUrl) return;
+              window.psDownloadDataUrl(am.dataUrl, `packsnap-memo-${Date.now()}.m4a`);
+            });
+          });
           audioList.querySelectorAll('.sn-del-audio-btn').forEach(btn => {
             btn.addEventListener('click', () => {
               page.audioMemos = (page.audioMemos || []).filter(x => x.id !== btn.dataset.amid);
@@ -8058,7 +8092,7 @@ body{padding-bottom:calc(74px + env(safe-area-inset-bottom))}
       document.getElementById('openInboxBannerBtn').addEventListener('click', openInboxModal);
       document.getElementById('closeInboxModalBtn').addEventListener('click', closeInboxModal);
 
-      // PackSnap v16.6: Unsorted Inbox Detail Sheet & Bulk Select/Move/Delete wiring
+      // PackSnap v16.7: Unsorted Inbox Detail Sheet & Bulk Select/Move/Delete wiring
       (function wireV166Inbox() {
         const selAllBtn = document.getElementById('inboxSelectAllBtn');
         if (selAllBtn) selAllBtn.addEventListener('click', () => {
@@ -8799,7 +8833,7 @@ body{padding-bottom:calc(74px + env(safe-area-inset-bottom))}
       }
 
 
-      // PackSnap v16.6: Tripod Mode Voice Notes (Text + Raw Audio, iPhone audio/mp4 & Android audio/webm)
+      // PackSnap v16.7: Tripod Mode Voice Notes (Text + Raw Audio, iPhone audio/mp4 & Android audio/webm)
       const TP_NOTE_MODES = ['both', 'text', 'audio'];
       const TP_NOTE_MODE_LABELS = {
         both: 'Note: Text + Audio',
@@ -9703,7 +9737,7 @@ body{padding-bottom:calc(74px + env(safe-area-inset-bottom))}
       document.getElementById('homeTripodModeBtn').addEventListener('click', openTripodModal);
       document.getElementById('closeTripodModalBtn').addEventListener('click', closeTripodModal);
 
-      // PackSnap v16.6: Wire Tripod Mode 🎙 Note & Note Mode buttons + Edit Item Delete Audio button
+      // PackSnap v16.7: Wire Tripod Mode 🎙 Note & Note Mode buttons + Edit Item Delete Audio button
       (function wireV165VoiceNoteUI() {
         const vnBtn = document.getElementById('tpVoiceNoteBtn');
         if (vnBtn) {
@@ -9910,7 +9944,7 @@ body{padding-bottom:calc(74px + env(safe-area-inset-bottom))}
         <div>
           <div class="flex items-center gap-2">
             <h2 class="text-base font-extrabold text-slate-900 dark:text-white">PackSnap Quick Guide</h2>
-            <span class="text-[10px] font-bold px-1.5 py-0.5 rounded bg-brand-50 dark:bg-indigo-500/20 text-brand-700 dark:text-indigo-200">v16.6 iPhone</span>
+            <span class="text-[10px] font-bold px-1.5 py-0.5 rounded bg-brand-50 dark:bg-indigo-500/20 text-brand-700 dark:text-indigo-200">v16.7 iPhone</span>
           </div>
           <p class="text-[11px] text-slate-500 dark:text-slate-400">100% offline plain-English instructions &amp; cheat sheet</p>
         </div>
@@ -9918,13 +9952,13 @@ body{padding-bottom:calc(74px + env(safe-area-inset-bottom))}
       </div>
       <div class="p-4 overflow-y-auto space-y-2.5">
         <div class="p-3 rounded-xl bg-indigo-50 dark:bg-indigo-950/50 border border-indigo-200 dark:border-indigo-800/70 text-xs text-indigo-900 dark:text-indigo-100">
-          <strong>Your Build: v16.6 iPhone (Safari)</strong> — Tuned with <code>webkitSpeechRecognition</code>, a large <strong>Tap to Speak / Resume</strong> bar if Safari pauses listening, <code>audio/mp4</code> voice memos, inline camera safety (<code>playsinline muted</code>), and iOS notch/home-bar safe-area padding.
+          <strong>Your Build: v16.7 iPhone (Safari)</strong> — Tuned with <code>webkitSpeechRecognition</code>, a large <strong>Tap to Speak / Resume</strong> bar if Safari pauses listening, <code>audio/mp4</code> voice memos, inline camera safety (<code>playsinline muted</code>), and iOS notch/home-bar safe-area padding.
         </div>
 
         <details data-help-sec="home">
           <summary>Home Screen Map</summary>
           <div class="ps-help-body space-y-1.5">
-            <p>• Use the 4-tab bottom bar (<strong>Boxes</strong>, <strong>Capture</strong>, <strong>Notes</strong>, <strong>Tools</strong>). Check the top badge (<strong>v16.6 iPhone</strong>) and the save pill: <strong>Saving…</strong> / <strong>Saved on device</strong>.</p>
+            <p>• Use the 4-tab bottom bar (<strong>Boxes</strong>, <strong>Capture</strong>, <strong>Notes</strong>, <strong>Tools</strong>). Check the top badge (<strong>v16.7 iPhone</strong>) and the save pill: <strong>Saving…</strong> / <strong>Saved on device</strong>.</p>
             <p>• Use <strong>Quick Snap</strong> for instant camera capture, <strong>Tripod Mode</strong> for hands-free voice packing, <strong>Scan Items</strong> for multi-photo/video scanning, and <strong>New Box</strong> to create storage bins.</p>
             <p>• Tap <strong>Backup</strong> in the top header anytime to download a JSON backup file.</p>
           </div>
@@ -10155,7 +10189,7 @@ body{padding-bottom:calc(74px + env(safe-area-inset-bottom))}
       <div class="v15-tool-card space-y-2.5">
         <div class="text-xs font-extrabold uppercase tracking-wider text-slate-500 dark:text-slate-400">Settings &amp; Help</div>
         <div class="grid grid-cols-2 gap-2">
-          <button id="v15OpenSettingsBtn" type="button" class="v15-tool-btn justify-center"><span>AI / Cloud Settings</span></button>
+          <button id="v15OpenSettingsBtn" type="button" class="v15-tool-btn justify-center" style="flex-direction:column;gap:2px;height:auto;padding:10px 8px"><span>AI / Cloud Settings</span><span style="font-size:10px;font-weight:500;opacity:0.75;line-height:1.2">Gemini API Key &amp; Transcribe</span></button>
           <button id="v15ThemeBtn" type="button" class="v15-tool-btn justify-center"><span>Light / Dark</span></button>
         </div>
         <button id="v15QuickGuideBtn" type="button" class="v15-tool-btn w-full justify-center"><span>Open PackSnap Quick Guide</span></button>
@@ -10814,7 +10848,7 @@ body{padding-bottom:calc(74px + env(safe-area-inset-bottom))}
   </div>
 
 <script>
-      // PackSnap v16.6: Ensure Capture tab Offline Match & Teach Item buttons are always wired after DOM elements exist
+      // PackSnap v16.7: Ensure Capture tab Offline Match & Teach Item buttons are always wired after DOM elements exist
       (function wireLateV16Buttons() {
         const idBtn = document.getElementById('v162IdentifyBtn');
         if (idBtn && !idBtn.dataset.v164Wired) {
@@ -10831,6 +10865,274 @@ body{padding-bottom:calc(74px + env(safe-area-inset-bottom))}
           });
         }
       })();
+</script>
+
+<script>
+// PackSnap v16.7 — Gemini Audio Transcription + One-Tap Share/Export Engine
+(function() {
+  function readSavedApiKey() {
+    try {
+      const s = JSON.parse(localStorage.getItem('packsnap_settings_v1') || '{}');
+      return (s.apiKey || '').trim();
+    } catch (e) {
+      return '';
+    }
+  }
+  function readSavedModel() {
+    try {
+      const s = JSON.parse(localStorage.getItem('packsnap_settings_v1') || '{}');
+      return (s.model || 'gemini-2.5-flash').trim();
+    } catch (e) {
+      return 'gemini-2.5-flash';
+    }
+  }
+
+  window.psDownloadBlob = function(blob, filename) {
+    try {
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = filename;
+      document.body.appendChild(a);
+      a.click();
+      setTimeout(() => { a.remove(); URL.revokeObjectURL(url); }, 500);
+    } catch (e) {}
+  };
+
+  window.psDownloadDataUrl = function(dataUrl, filename) {
+    try {
+      const a = document.createElement('a');
+      a.href = dataUrl;
+      a.download = filename;
+      document.body.appendChild(a);
+      a.click();
+      setTimeout(() => a.remove(), 300);
+    } catch (e) {}
+  };
+
+  window.psShareOrCopy = async function(opts) {
+    const title = (opts && opts.title) || 'PackSnap';
+    const text = (opts && opts.text) || '';
+    const files = (opts && Array.isArray(opts.files)) ? opts.files : [];
+    if (navigator.share) {
+      try {
+        if (files.length && navigator.canShare && navigator.canShare({ files })) {
+          await navigator.share({ title, text, files });
+          return 'shared';
+        }
+        await navigator.share({ title, text });
+        return 'shared';
+      } catch (err) {
+        if (err && err.name === 'AbortError') return 'cancelled';
+      }
+    }
+    try {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        await navigator.clipboard.writeText(text);
+        return 'copied';
+      }
+    } catch (e) {}
+    return 'fallback';
+  };
+
+  function escHtmlSafe(s) {
+    return String(s || '').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+  }
+
+  function buildDocHtml(title, pages) {
+    const sections = pages.map(pg => {
+      const imgs = (pg.photos || []).map(ph => `<div style="margin:10px 0"><img src="${ph.dataUrl}" style="max-width:100%;border-radius:10px;border:1px solid #e2e8f0" /></div>`).join('');
+      const body = escHtmlSafe(pg.body || '').replace(/\n/g, '<br/>');
+      return `<section style="margin-bottom:28px;padding-bottom:18px;border-bottom:1px solid #e2e8f0">
+        <h2 style="margin:0 0 6px;color:#0f172a">${escHtmlSafe(pg.title || 'Untitled Note')}</h2>
+        <div style="font-size:12px;color:#64748b;margin-bottom:10px">${escHtmlSafe(pg.updatedAt || pg.createdAt || '')}</div>
+        <p style="font-size:14px;line-height:1.6;color:#1e293b">${body || '<em>(No text)</em>'}</p>
+        ${imgs}
+      </section>`;
+    }).join('');
+    return `<!DOCTYPE html><html><head><meta charset="utf-8"><title>${escHtmlSafe(title)}</title></head><body style="font-family:system-ui,-apple-system,sans-serif;max-width:720px;margin:24px auto;padding:0 16px"><h1 style="color:#312e81">${escHtmlSafe(title)}</h1>${sections}</body></html>`;
+  }
+
+  window.psTranscribeAudioDataUrl = async function(dataUrl, fallbackMime) {
+    const apiKey = readSavedApiKey();
+    if (!apiKey) {
+      return {
+        ok: false,
+        reason: 'no_key',
+        message: 'Add your Gemini API key in Tools → AI / Cloud Settings to transcribe audio.'
+      };
+    }
+    if (typeof navigator !== 'undefined' && navigator.onLine === false) {
+      return {
+        ok: false,
+        reason: 'offline',
+        message: "You're offline — audio is saved safely. Try Transcribe Audio once you're back on Wi-Fi."
+      };
+    }
+    const match = String(dataUrl || '').match(/^data:([^;,]+);base64,(.+)$/);
+    if (!match) {
+      return { ok: false, reason: 'bad_audio', message: 'Invalid audio data.' };
+    }
+    const mimeType = match[1] || fallbackMime || 'audio/mp4';
+    const base64Data = match[2];
+    const model = readSavedModel();
+    const endpoint = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent?key=${encodeURIComponent(apiKey)}`;
+    try {
+      const resp = await fetch(endpoint, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          contents: [{
+            parts: [
+              { text: 'Transcribe this spoken audio note accurately into plain text. Return only the transcribed words with no extra commentary.' },
+              { inline_data: { mime_type: mimeType, data: base64Data } }
+            ]
+          }]
+        })
+      });
+      if (!resp.ok) {
+        return { ok: false, reason: 'api_error', message: `Transcription failed (HTTP ${resp.status}). Check your API key in Tools → AI / Cloud Settings.` };
+      }
+      const json = await resp.json();
+      const text = (json?.candidates?.[0]?.content?.parts || []).map(p => p.text || '').join(' ').trim();
+      if (!text) return { ok: false, reason: 'empty', message: 'No speech detected in audio.' };
+      return { ok: true, text };
+    } catch (err) {
+      return { ok: false, reason: 'network', message: "Could not reach Gemini — you may be offline. Audio is saved safely." };
+    }
+  };
+
+  function readStateFallback() {
+    return new Promise(resolve => {
+      try {
+        const req = indexedDB.open('packsnap_db');
+        req.onsuccess = ev => {
+          const db = ev.target.result;
+          const tx = db.transaction('app_state', 'readonly');
+          const g = tx.objectStore('app_state').get('state_v1');
+          g.onsuccess = () => resolve(g.result || { boxes: [], items: [], unsortedInbox: [], notebookPages: [] });
+          g.onerror = () => resolve({ boxes: [], items: [], unsortedInbox: [], notebookPages: [] });
+        };
+        req.onerror = () => resolve({ boxes: [], items: [], unsortedInbox: [], notebookPages: [] });
+      } catch (e) {
+        resolve({ boxes: [], items: [], unsortedInbox: [], notebookPages: [] });
+      }
+    });
+  }
+
+  function saveStateFallback(st) {
+    return new Promise(resolve => {
+      try {
+        const req = indexedDB.open('packsnap_db');
+        req.onsuccess = ev => {
+          const db = ev.target.result;
+          const tx = db.transaction('app_state', 'readwrite');
+          tx.objectStore('app_state').put(st, 'state_v1');
+          tx.oncomplete = () => resolve();
+          tx.onerror = () => resolve();
+        };
+        req.onerror = () => resolve();
+      } catch (e) { resolve(); }
+    });
+  }
+
+  // Wire Unsorted Snap Details Transcribe Audio + Share
+  const idTrBtn = document.getElementById('idDetailTranscribeBtn');
+  if (idTrBtn) idTrBtn.addEventListener('click', async () => {
+    const aud = document.getElementById('idDetailAudioEl');
+    const stEl = document.getElementById('idDetailVoiceStatus');
+    const noteInp = document.getElementById('idDetailNoteInput');
+    if (!aud || !aud.src) return;
+    if (stEl) { stEl.textContent = 'Transcribing voice note…'; stEl.style.display = 'block'; }
+    idTrBtn.disabled = true;
+    const res = await window.psTranscribeAudioDataUrl(aud.src, 'audio/mp4');
+    idTrBtn.disabled = false;
+    if (!res.ok) {
+      if (stEl) { stEl.textContent = res.message; stEl.style.display = 'block'; }
+      return;
+    }
+    if (noteInp) {
+      noteInp.value = noteInp.value.trim() ? `${noteInp.value.trim()}, ${res.text}` : res.text;
+      noteInp.dispatchEvent(new Event('input', { bubbles: true }));
+    }
+    if (stEl) { stEl.textContent = 'Transcribed into note! Raw audio kept intact.'; stEl.style.display = 'block'; }
+  });
+
+  const idShareBtn = document.getElementById('idDetailShareBtn');
+  if (idShareBtn) idShareBtn.addEventListener('click', async () => {
+    const note = (document.getElementById('idDetailNoteInput')?.value || '').trim();
+    const ai = (document.getElementById('idDetailAiWrap')?.textContent || '').trim();
+    const lines = ['PackSnap Unsorted Snap'];
+    if (note) lines.push('Note: ' + note);
+    if (ai) lines.push(ai);
+    const r = await window.psShareOrCopy({ title: 'PackSnap Snap', text: lines.join('\n') });
+    const stEl = document.getElementById('idDetailVoiceStatus');
+    if (stEl) { stEl.textContent = r === 'copied' ? 'Copied to clipboard!' : (r === 'shared' ? 'Shared!' : 'Ready to paste.'); stEl.style.display = 'block'; }
+  });
+
+  // Wire Edit Item modal Transcribe Audio
+  const editTrBtn = document.getElementById('editItemTranscribeBtn');
+  if (editTrBtn) editTrBtn.addEventListener('click', async () => {
+    const aud = document.getElementById('editItemVoiceNoteAudio');
+    const stEl = document.getElementById('editItemTranscribeStatus');
+    const noteInp = document.getElementById('editItemNotes');
+    if (!aud || !aud.src) return;
+    if (stEl) { stEl.textContent = 'Transcribing voice note…'; stEl.style.display = 'block'; }
+    editTrBtn.disabled = true;
+    const res = await window.psTranscribeAudioDataUrl(aud.src, 'audio/mp4');
+    editTrBtn.disabled = false;
+    if (!res.ok) {
+      if (stEl) { stEl.textContent = res.message; stEl.style.display = 'block'; }
+      return;
+    }
+    if (noteInp) {
+      noteInp.value = noteInp.value.trim() ? `${noteInp.value.trim()}, ${res.text}` : res.text;
+    }
+    if (stEl) { stEl.textContent = 'Transcribed into Notes! Raw audio kept intact.'; stEl.style.display = 'block'; }
+  });
+
+  // Wire Snap Notes Share / Copy / Save .txt / Save Doc (.html) / Export All
+  function getCurrentNoteText() {
+    const title = (document.getElementById('snPageTitleInput')?.value || 'Snap Note').trim();
+    const body = (document.getElementById('snPageBodyInput')?.value || '').trim();
+    return { title, body, combined: `${title}\n\n${body}`.trim() };
+  }
+  const snShare = document.getElementById('snSharePageBtn');
+  if (snShare) snShare.addEventListener('click', async () => {
+    const n = getCurrentNoteText();
+    const r = await window.psShareOrCopy({ title: n.title, text: n.combined });
+    const st = document.getElementById('snDictateStatus');
+    if (st) st.textContent = r === 'copied' ? 'Copied note to clipboard!' : (r === 'shared' ? 'Note shared!' : 'Ready to share.');
+  });
+  const snCopy = document.getElementById('snCopyPageBtn');
+  if (snCopy) snCopy.addEventListener('click', async () => {
+    const n = getCurrentNoteText();
+    try { await navigator.clipboard.writeText(n.combined); } catch (e) {}
+    const st = document.getElementById('snDictateStatus');
+    if (st) st.textContent = 'Copied to clipboard!';
+  });
+  const snTxt = document.getElementById('snSaveTxtBtn');
+  if (snTxt) snTxt.addEventListener('click', () => {
+    const n = getCurrentNoteText();
+    window.psDownloadBlob(new Blob([n.combined], { type: 'text/plain;charset=utf-8' }), `${n.title.toLowerCase().replace(/[^a-z0-9]+/g,'-').slice(0,32) || 'snap-note'}.txt`);
+  });
+  const snDoc = document.getElementById('snSaveDocBtn');
+  if (snDoc) snDoc.addEventListener('click', async () => {
+    const n = getCurrentNoteText();
+    const st = await readStateFallback();
+    const match = (st.notebookPages || []).find(p => (p.title || '') === n.title) || { title: n.title, body: n.body, photos: [] };
+    const html = buildDocHtml(n.title, [match]);
+    window.psDownloadBlob(new Blob([html], { type: 'text/html;charset=utf-8' }), `${n.title.toLowerCase().replace(/[^a-z0-9]+/g,'-').slice(0,32) || 'snap-note'}.html`);
+  });
+  const snExpAll = document.getElementById('snExportAllBtn');
+  if (snExpAll) snExpAll.addEventListener('click', async () => {
+    const st = await readStateFallback();
+    const pages = st.notebookPages || [];
+    if (!pages.length) return;
+    const html = buildDocHtml('PackSnap — All Snap Notes', pages);
+    window.psDownloadBlob(new Blob([html], { type: 'text/html;charset=utf-8' }), 'packsnap-all-notes.html');
+  });
+})();
 </script>
 </body>
 </html>

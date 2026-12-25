@@ -1,6 +1,6 @@
-// PackSnap v16.6 Offline Dead-Zone Service Worker
+// PackSnap v16.7 Offline Dead-Zone Service Worker
 // Strategy: Network-first with offline cache fallback (fresh online, works with zero signal!)
-const CACHE_NAME = 'packsnap-v16.6-offline';
+const CACHE_NAME = 'packsnap-v16.7-offline';
 const CORE_ASSETS = ['./', './index.html'];
 
 self.addEventListener('install', (event) => {
