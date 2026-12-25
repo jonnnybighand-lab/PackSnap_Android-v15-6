@@ -1,10 +1,10 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <!-- PackSnap v16.7 iPhone -->
+  <!-- PackSnap v16.8 iPhone -->
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
-  <title>PackSnap — Storage Inventory &amp; Declutter Organizer (v16.7 iPhone)</title>
+  <title>PackSnap — Storage Inventory &amp; Declutter Organizer (v16.8 iPhone)</title>
   <meta name="theme-color" content="#4f46e5" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="mobile-web-app-capable" content="yes" />
@@ -794,7 +794,7 @@ body{padding-bottom:calc(74px + env(safe-area-inset-bottom))}
 #psTeachWizModal{z-index:116 !important}
 
 
-/* PackSnap v16.7 Focus / Blur BG Center Target Ring */
+/* PackSnap v16.8 Focus / Blur BG Center Target Ring */
 #tpFocusRing{
   position:absolute;left:50%;top:50%;width:52%;height:66%;
   transform:translate(-50%,-50%);border-radius:9999px;
@@ -833,7 +833,7 @@ body{padding-bottom:calc(74px + env(safe-area-inset-bottom))}
           </svg>
         </div>
         <div class="leading-tight">
-          <div class="flex items-center gap-1.5"><span class="font-bold text-base tracking-tight">PackSnap</span><span class="text-[10px] font-bold px-1.5 py-0.5 rounded-full bg-indigo-50 text-indigo-700 dark:bg-indigo-500/20 dark:text-indigo-200 border border-indigo-200/70 dark:border-indigo-500/30">v16.7 iPhone</span></div>
+          <div class="flex items-center gap-1.5"><span class="font-bold text-base tracking-tight">PackSnap</span><span class="text-[10px] font-bold px-1.5 py-0.5 rounded-full bg-indigo-50 text-indigo-700 dark:bg-indigo-500/20 dark:text-indigo-200 border border-indigo-200/70 dark:border-indigo-500/30">v16.8 iPhone</span></div>
           <div class="text-[11px] text-slate-500 dark:text-slate-400 hidden sm:block">Storage Inventory &amp; Declutter</div>
         </div>
       </button>
@@ -1854,7 +1854,7 @@ body{padding-bottom:calc(74px + env(safe-area-inset-bottom))}
   </div>
 
 
-  <!-- MODAL: Unsorted Inbox Item Detail Sheet (v16.7) -->
+  <!-- MODAL: Unsorted Inbox Item Detail Sheet (v16.8) -->
   <div id="inboxDetailModal" class="hidden fixed inset-0 bg-slate-950/75 backdrop-blur-sm flex items-center justify-center p-3" style="z-index:85">
     <div style="background:#ffffff;border-radius:20px;width:100%;max-width:440px;max-height:90vh;display:flex;flex-direction:column;overflow:hidden;box-shadow:0 20px 50px rgba(0,0,0,0.45);border:1px solid #e2e8f0" class="dark:bg-slate-900 dark:border-slate-700">
       <div style="display:flex;align-items:center;justify-content:space-between;padding:12px 16px;border-bottom:1px solid #e2e8f0" class="dark:border-slate-800">
@@ -2030,10 +2030,10 @@ body{padding-bottom:calc(74px + env(safe-area-inset-bottom))}
           </div>
           <p class="text-[11px] text-slate-500 dark:text-slate-400">Ideas, Receipts &amp; Voice Memos — kept separate from inventory counts.</p>
         </div>
-        <div class="flex items-center gap-1.5 shrink-0">
+        <div style="display:flex;flex-wrap:wrap;align-items:center;gap:6px">
           <button type="button" data-open-help="notes" class="ps-help-btn" title="Snap Notes help" aria-label="Snap Notes help">?</button>
           <button id="snToggleListBtn" type="button" class="h-9 px-3 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-xs font-semibold">All Pages</button>
-          <button id="snExportAllBtn" type="button" style="height:36px;padding:0 10px;border-radius:10px;border:1px solid #cbd5e1;background:#f8fafc;color:#0f172a;font-size:11px;font-weight:700;cursor:pointer">Export All</button><button id="snNewPageBtn" type="button" class="h-9 px-3 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold">+ New</button>
+          <button id="snTemplatesBtn" type="button" style="height:36px;padding:0 10px;border-radius:10px;border:1px solid #a5b4fc;background:#eef2ff;color:#3730a3;font-size:11px;font-weight:800;cursor:pointer">Templates</button><button id="snExportAllBtn" type="button" style="height:36px;padding:0 10px;border-radius:10px;border:1px solid #cbd5e1;background:#f8fafc;color:#0f172a;font-size:11px;font-weight:700;cursor:pointer">Export All</button><button id="snNewPageBtn" type="button" class="h-9 px-3 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold">+ New</button>
           <button type="button" data-go-home="1" class="ps-home-btn" title="Back to Home screen" aria-label="Go to Home screen">🏠 Home</button> <button id="closeSnapNotesModalBtn" type="button" class="tap-target flex items-center justify-center rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800" aria-label="Close Snap Notes">
             <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" d="M18 6 6 18M6 6l12 12" /></svg>
           </button>
@@ -2093,7 +2093,8 @@ body{padding-bottom:calc(74px + env(safe-area-inset-bottom))}
               </button></div>
             </div>
             <textarea id="snPageBodyInput" class="sn-notebook-area" placeholder="Write ideas, receipt totals, checklists, or notes from today... (auto-saves as you type)"></textarea>
-            <div id="snShareExportRow" style="display:flex;flex-wrap:wrap;gap:6px;margin-top:8px"><button id="snSharePageBtn" type="button" style="height:32px;padding:0 10px;border-radius:9px;border:none;background:#4f46e5;color:#ffffff;font-size:11px;font-weight:700;cursor:pointer">Share</button><button id="snCopyPageBtn" type="button" style="height:32px;padding:0 10px;border-radius:9px;border:1px solid #cbd5e1;background:#ffffff;color:#0f172a;font-size:11px;font-weight:700;cursor:pointer">Copy</button><button id="snSaveTxtBtn" type="button" style="height:32px;padding:0 10px;border-radius:9px;border:1px solid #cbd5e1;background:#ffffff;color:#0f172a;font-size:11px;font-weight:700;cursor:pointer">Save .txt</button><button id="snSaveDocBtn" type="button" style="height:32px;padding:0 10px;border-radius:9px;border:1px solid #a5b4fc;background:#eef2ff;color:#3730a3;font-size:11px;font-weight:700;cursor:pointer">Save Doc (.html)</button></div>
+            <div id="snShareExportRow" style="display:flex;flex-wrap:wrap;gap:6px;margin-top:8px"><button id="snSharePageBtn" type="button" style="height:32px;padding:0 10px;border-radius:9px;border:none;background:#4f46e5;color:#ffffff;font-size:11px;font-weight:700;cursor:pointer">Share</button><button id="snCopyPageBtn" type="button" style="height:32px;padding:0 10px;border-radius:9px;border:1px solid #cbd5e1;background:#ffffff;color:#0f172a;font-size:11px;font-weight:700;cursor:pointer">Copy</button><button id="snSaveTxtBtn" type="button" style="height:32px;padding:0 10px;border-radius:9px;border:1px solid #cbd5e1;background:#ffffff;color:#0f172a;font-size:11px;font-weight:700;cursor:pointer">Save .txt</button><button id="snSaveDocBtn" type="button" style="height:32px;padding:0 10px;border-radius:9px;border:1px solid #a5b4fc;background:#eef2ff;color:#3730a3;font-size:11px;font-weight:700;cursor:pointer">Save Doc (.html)</button><button id="snSaveAsTemplateBtn" type="button" style="height:32px;padding:0 10px;border-radius:9px;border:1px solid #fcd34d;background:#fffbeb;color:#92400e;font-size:11px;font-weight:700;cursor:pointer">Save as Template</button></div>
+            <div id="snChecklistWrap" style="margin-top:8px;padding:10px;border-radius:12px;border:1px solid #e2e8f0;background:#f8fafc;display:flex;flex-direction:column;gap:6px"><div style="display:flex;align-items:center;justify-content:space-between;gap:8px"><span style="font-size:11px;font-weight:800;color:#334155">Checklist</span><span id="snChecklistCount" style="font-size:11px;font-weight:700;color:#64748b">0/0</span></div><div id="snChecklistItems" style="display:flex;flex-direction:column;gap:5px"></div><div style="display:flex;gap:6px;margin-top:2px"><input id="snNewCheckInput" type="text" placeholder="Add checklist item..." style="flex:1;height:34px;padding:0 10px;border-radius:9px;border:1px solid #cbd5e1;background:#ffffff;color:#0f172a;font-size:12px" /><button id="snAddCheckBtn" type="button" style="height:34px;padding:0 10px;border-radius:9px;border:none;background:#059669;color:#ffffff;font-size:11px;font-weight:800;cursor:pointer;white-space:nowrap">+ Add</button></div></div>
           </div>
 
           <!-- Attached Photos -->
@@ -6569,7 +6570,7 @@ body{padding-bottom:calc(74px + env(safe-area-inset-bottom))}
         updateInboxSelectedBtn();
       }
 
-      // Unsorted Inbox Detail Sheet Controller (v16.7)
+      // Unsorted Inbox Detail Sheet Controller (v16.8)
       let activeInboxDetailId = null;
       let idDetailRec = null;
       let idDetailStream = null;
@@ -8092,7 +8093,7 @@ body{padding-bottom:calc(74px + env(safe-area-inset-bottom))}
       document.getElementById('openInboxBannerBtn').addEventListener('click', openInboxModal);
       document.getElementById('closeInboxModalBtn').addEventListener('click', closeInboxModal);
 
-      // PackSnap v16.7: Unsorted Inbox Detail Sheet & Bulk Select/Move/Delete wiring
+      // PackSnap v16.8: Unsorted Inbox Detail Sheet & Bulk Select/Move/Delete wiring
       (function wireV166Inbox() {
         const selAllBtn = document.getElementById('inboxSelectAllBtn');
         if (selAllBtn) selAllBtn.addEventListener('click', () => {
@@ -8833,7 +8834,7 @@ body{padding-bottom:calc(74px + env(safe-area-inset-bottom))}
       }
 
 
-      // PackSnap v16.7: Tripod Mode Voice Notes (Text + Raw Audio, iPhone audio/mp4 & Android audio/webm)
+      // PackSnap v16.8: Tripod Mode Voice Notes (Text + Raw Audio, iPhone audio/mp4 & Android audio/webm)
       const TP_NOTE_MODES = ['both', 'text', 'audio'];
       const TP_NOTE_MODE_LABELS = {
         both: 'Note: Text + Audio',
@@ -9737,7 +9738,7 @@ body{padding-bottom:calc(74px + env(safe-area-inset-bottom))}
       document.getElementById('homeTripodModeBtn').addEventListener('click', openTripodModal);
       document.getElementById('closeTripodModalBtn').addEventListener('click', closeTripodModal);
 
-      // PackSnap v16.7: Wire Tripod Mode 🎙 Note & Note Mode buttons + Edit Item Delete Audio button
+      // PackSnap v16.8: Wire Tripod Mode 🎙 Note & Note Mode buttons + Edit Item Delete Audio button
       (function wireV165VoiceNoteUI() {
         const vnBtn = document.getElementById('tpVoiceNoteBtn');
         if (vnBtn) {
@@ -9944,7 +9945,7 @@ body{padding-bottom:calc(74px + env(safe-area-inset-bottom))}
         <div>
           <div class="flex items-center gap-2">
             <h2 class="text-base font-extrabold text-slate-900 dark:text-white">PackSnap Quick Guide</h2>
-            <span class="text-[10px] font-bold px-1.5 py-0.5 rounded bg-brand-50 dark:bg-indigo-500/20 text-brand-700 dark:text-indigo-200">v16.7 iPhone</span>
+            <span class="text-[10px] font-bold px-1.5 py-0.5 rounded bg-brand-50 dark:bg-indigo-500/20 text-brand-700 dark:text-indigo-200">v16.8 iPhone</span>
           </div>
           <p class="text-[11px] text-slate-500 dark:text-slate-400">100% offline plain-English instructions &amp; cheat sheet</p>
         </div>
@@ -9952,13 +9953,13 @@ body{padding-bottom:calc(74px + env(safe-area-inset-bottom))}
       </div>
       <div class="p-4 overflow-y-auto space-y-2.5">
         <div class="p-3 rounded-xl bg-indigo-50 dark:bg-indigo-950/50 border border-indigo-200 dark:border-indigo-800/70 text-xs text-indigo-900 dark:text-indigo-100">
-          <strong>Your Build: v16.7 iPhone (Safari)</strong> — Tuned with <code>webkitSpeechRecognition</code>, a large <strong>Tap to Speak / Resume</strong> bar if Safari pauses listening, <code>audio/mp4</code> voice memos, inline camera safety (<code>playsinline muted</code>), and iOS notch/home-bar safe-area padding.
+          <strong>Your Build: v16.8 iPhone (Safari)</strong> — Tuned with <code>webkitSpeechRecognition</code>, a large <strong>Tap to Speak / Resume</strong> bar if Safari pauses listening, <code>audio/mp4</code> voice memos, inline camera safety (<code>playsinline muted</code>), and iOS notch/home-bar safe-area padding.
         </div>
 
         <details data-help-sec="home">
           <summary>Home Screen Map</summary>
           <div class="ps-help-body space-y-1.5">
-            <p>• Use the 4-tab bottom bar (<strong>Boxes</strong>, <strong>Capture</strong>, <strong>Notes</strong>, <strong>Tools</strong>). Check the top badge (<strong>v16.7 iPhone</strong>) and the save pill: <strong>Saving…</strong> / <strong>Saved on device</strong>.</p>
+            <p>• Use the 4-tab bottom bar (<strong>Boxes</strong>, <strong>Capture</strong>, <strong>Notes</strong>, <strong>Tools</strong>). Check the top badge (<strong>v16.8 iPhone</strong>) and the save pill: <strong>Saving…</strong> / <strong>Saved on device</strong>.</p>
             <p>• Use <strong>Quick Snap</strong> for instant camera capture, <strong>Tripod Mode</strong> for hands-free voice packing, <strong>Scan Items</strong> for multi-photo/video scanning, and <strong>New Box</strong> to create storage bins.</p>
             <p>• Tap <strong>Backup</strong> in the top header anytime to download a JSON backup file.</p>
           </div>
@@ -10848,7 +10849,7 @@ body{padding-bottom:calc(74px + env(safe-area-inset-bottom))}
   </div>
 
 <script>
-      // PackSnap v16.7: Ensure Capture tab Offline Match & Teach Item buttons are always wired after DOM elements exist
+      // PackSnap v16.8: Ensure Capture tab Offline Match & Teach Item buttons are always wired after DOM elements exist
       (function wireLateV16Buttons() {
         const idBtn = document.getElementById('v162IdentifyBtn');
         if (idBtn && !idBtn.dataset.v164Wired) {
@@ -10868,7 +10869,7 @@ body{padding-bottom:calc(74px + env(safe-area-inset-bottom))}
 </script>
 
 <script>
-// PackSnap v16.7 — Gemini Audio Transcription + One-Tap Share/Export Engine
+// PackSnap v16.8 — Gemini Audio Transcription + One-Tap Share/Export Engine
 (function() {
   function readSavedApiKey() {
     try {
@@ -11134,5 +11135,355 @@ body{padding-bottom:calc(74px + env(safe-area-inset-bottom))}
   });
 })();
 </script>
+
+  <!-- MODAL: Snap Notes Templates (v16.8) -->
+  <div id="psTemplatesModal" class="hidden fixed inset-0 bg-slate-950/75 backdrop-blur-sm flex items-center justify-center p-3" style="z-index:118">
+    <div style="background:#ffffff;border-radius:20px;width:100%;max-width:460px;max-height:90vh;display:flex;flex-direction:column;overflow:hidden;box-shadow:0 20px 50px rgba(0,0,0,0.45);border:1px solid #e2e8f0">
+      <div style="display:flex;align-items:center;justify-content:space-between;padding:12px 16px;border-bottom:1px solid #e2e8f0">
+        <div>
+          <h3 style="margin:0;font-size:16px;font-weight:800;color:#0f172a">Snap Notes Templates</h3>
+          <div style="font-size:11px;color:#64748b">Tap a template to start a fresh note, or create/upload your own.</div>
+        </div>
+        <button id="closePsTemplatesBtn" type="button" style="width:34px;height:34px;border-radius:10px;border:1px solid #cbd5e1;background:#f8fafc;color:#0f172a;font-size:18px;font-weight:700;cursor:pointer" aria-label="Close Templates">&times;</button>
+      </div>
+      <div style="padding:14px 16px;overflow-y:auto;display:flex;flex-direction:column;gap:14px">
+        <div>
+          <div style="font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:0.04em;color:#64748b;margin-bottom:6px">Starter Templates</div>
+          <div id="tplBuiltInList" style="display:grid;grid-template-columns:1fr 1fr;gap:8px"></div>
+        </div>
+        <div>
+          <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:6px">
+            <span style="font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:0.04em;color:#64748b">My Custom Templates</span>
+            <label style="font-size:11px;font-weight:800;color:#4f46e5;cursor:pointer;padding:4px 8px;border-radius:8px;background:#eef2ff;border:1px solid #c7d2fe">
+              Upload .txt/.md/.json
+              <input id="tplUploadInput" type="file" accept=".txt,.md,.json,text/plain,text/markdown,application/json" style="display:none" />
+            </label>
+          </div>
+          <div id="tplCustomList" style="display:flex;flex-direction:column;gap:6px"></div>
+        </div>
+        <div style="border-top:1px solid #e2e8f0;padding-top:12px;display:flex;flex-direction:column;gap:8px">
+          <div style="font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:0.04em;color:#64748b">Create New Template</div>
+          <input id="tplNewTitleInput" type="text" placeholder="Template name (e.g., Weekly Market Checklist)" style="height:38px;padding:0 10px;border-radius:10px;border:1px solid #cbd5e1;background:#f8fafc;color:#0f172a;font-size:13px" />
+          <select id="tplNewTypeSelect" style="height:38px;padding:0 10px;border-radius:10px;border:1px solid #cbd5e1;background:#f8fafc;color:#0f172a;font-size:13px;font-weight:600">
+            <option value="checklist">Checklist (one item per line)</option>
+            <option value="text">Text Note template</option>
+          </select>
+          <textarea id="tplNewBodyInput" rows="3" placeholder="Enter items (one per line) or template text..." style="padding:8px 10px;border-radius:10px;border:1px solid #cbd5e1;background:#f8fafc;color:#0f172a;font-size:12px"></textarea>
+          <button id="tplCreateBtn" type="button" style="height:40px;border-radius:12px;border:none;background:#4f46e5;color:#ffffff;font-size:13px;font-weight:800;cursor:pointer">Save Custom Template</button>
+        </div>
+        <div id="tplStatusMsg" style="display:none;font-size:12px;font-weight:700;color:#059669"></div>
+      </div>
+    </div>
+  </div>
+
+<script>
+// PackSnap v16.8 — Snap Notes Templates & Live Checkboxes
+(function() {
+  const BUILTIN_TEMPLATES = [
+    {
+      id: 'tpl_builtin_checklist',
+      title: 'Checklist',
+      type: 'checklist',
+      body: '- [ ] First item\n- [ ] Second item\n- [ ] Third item'
+    },
+    {
+      id: 'tpl_builtin_packing',
+      title: 'Box Packing List',
+      type: 'checklist',
+      body: '- [ ] Box # & room noted\n- [ ] Fragile items wrapped\n- [ ] Heavy items on bottom\n- [ ] Box photo taken\n- [ ] Label taped outside\n- [ ] Sealed & stacked'
+    },
+    {
+      id: 'tpl_builtin_farm',
+      title: 'Farm / Shop To-Do',
+      type: 'checklist',
+      body: '- [ ] Inspect equipment / area\n- [ ] List parts or supplies needed\n- [ ] Pick up supplies\n- [ ] Complete repair / job\n- [ ] Test & clean up'
+    },
+    {
+      id: 'tpl_builtin_brainstorm',
+      title: 'Quick Brainstorm',
+      type: 'text',
+      body: 'Idea:\n\nWhy it matters:\n\nNext step:\n'
+    }
+  ];
+
+  function readDbState() {
+    return new Promise(resolve => {
+      try {
+        const req = indexedDB.open('packsnap_db');
+        req.onsuccess = ev => {
+          const db = ev.target.result;
+          const tx = db.transaction('app_state', 'readonly');
+          const g = tx.objectStore('app_state').get('state_v1');
+          g.onsuccess = () => resolve(g.result || { boxes: [], items: [], unsortedInbox: [], notebookPages: [], noteTemplates: [] });
+          g.onerror = () => resolve({ boxes: [], items: [], unsortedInbox: [], notebookPages: [], noteTemplates: [] });
+        };
+        req.onerror = () => resolve({ boxes: [], items: [], unsortedInbox: [], notebookPages: [], noteTemplates: [] });
+      } catch (e) {
+        resolve({ boxes: [], items: [], unsortedInbox: [], notebookPages: [], noteTemplates: [] });
+      }
+    });
+  }
+
+  function writeDbState(st) {
+    return new Promise(resolve => {
+      try {
+        const req = indexedDB.open('packsnap_db');
+        req.onsuccess = ev => {
+          const db = ev.target.result;
+          const tx = db.transaction('app_state', 'readwrite');
+          tx.objectStore('app_state').put(st, 'state_v1');
+          tx.oncomplete = () => resolve();
+          tx.onerror = () => resolve();
+        };
+        req.onerror = () => resolve();
+      } catch (e) { resolve(); }
+    });
+  }
+
+  function setTplStatus(msg, isErr) {
+    const el = document.getElementById('tplStatusMsg');
+    if (!el) return;
+    el.textContent = msg;
+    el.style.color = isErr ? '#be123c' : '#059669';
+    el.style.display = 'block';
+  }
+
+  function formatChecklistBody(raw, asChecklist) {
+    const lines = String(raw || '').split(/\r?\n/).map(l => l.trim()).filter(Boolean);
+    if (!asChecklist) return String(raw || '');
+    return lines.map(l => {
+      if (/^-\s*\[[ xX]\]\s*/.test(l)) return l.replace(/^-\s*\[(x|X)\]/, '- [x]').replace(/^-\s*\[\s\]/, '- [ ]');
+      return `- [ ] ${l.replace(/^[-*•]\s+/, '')}`;
+    }).join('\n');
+  }
+
+  // Live Checklist UI sync with #snPageBodyInput
+  function renderChecklistFromTextarea() {
+    const bodyEl = document.getElementById('snPageBodyInput');
+    const itemsEl = document.getElementById('snChecklistItems');
+    const countEl = document.getElementById('snChecklistCount');
+    if (!bodyEl || !itemsEl || !countEl) return;
+    const lines = String(bodyEl.value || '').split(/\r?\n/);
+    const checkLines = [];
+    lines.forEach((line, idx) => {
+      const m = line.match(/^-\s*\[([ xX])\]\s*(.*)$/);
+      if (m) checkLines.push({ lineIdx: idx, checked: m[1].toLowerCase() === 'x', text: m[2] });
+    });
+    const done = checkLines.filter(c => c.checked).length;
+    countEl.textContent = `${done}/${checkLines.length}`;
+    if (!checkLines.length) {
+      itemsEl.innerHTML = '<div style="font-size:11px;color:#94a3b8;font-style:italic">No checklist items yet — add one below or pick a template.</div>';
+      return;
+    }
+    itemsEl.innerHTML = '';
+    checkLines.forEach(item => {
+      const row = document.createElement('label');
+      row.style.cssText = 'display:flex;align-items:center;gap:8px;padding:6px 8px;border-radius:8px;background:#ffffff;border:1px solid #e2e8f0;cursor:pointer;font-size:12px;color:' + (item.checked ? '#64748b' : '#0f172a');
+      const cb = document.createElement('input');
+      cb.type = 'checkbox';
+      cb.checked = item.checked;
+      cb.style.cssText = 'width:16px;height:16px;accent-color:#059669;cursor:pointer';
+      cb.addEventListener('change', () => {
+        const curLines = String(bodyEl.value || '').split(/\r?\n/);
+        curLines[item.lineIdx] = `- [${cb.checked ? 'x' : ' '}] ${item.text}`;
+        bodyEl.value = curLines.join('\n');
+        bodyEl.dispatchEvent(new Event('input', { bubbles: true }));
+        renderChecklistFromTextarea();
+      });
+      const span = document.createElement('span');
+      span.textContent = item.text;
+      if (item.checked) span.style.textDecoration = 'line-through';
+      row.appendChild(cb);
+      row.appendChild(span);
+      itemsEl.appendChild(row);
+    });
+  }
+
+  async function applyTemplateToNewNote(tpl) {
+    // Click + New in Snap Notes, wait briefly, then populate title & body and trigger auto-save
+    const newBtn = document.getElementById('snNewPageBtn');
+    if (newBtn) newBtn.click();
+    await new Promise(r => setTimeout(r, 120));
+    const titleEl = document.getElementById('snPageTitleInput');
+    const bodyEl = document.getElementById('snPageBodyInput');
+    if (titleEl) {
+      titleEl.value = tpl.title || 'New Note';
+      titleEl.dispatchEvent(new Event('input', { bubbles: true }));
+    }
+    if (bodyEl) {
+      bodyEl.value = tpl.body || '';
+      bodyEl.dispatchEvent(new Event('input', { bubbles: true }));
+    }
+    renderChecklistFromTextarea();
+    const m = document.getElementById('psTemplatesModal');
+    if (m) m.classList.add('hidden');
+  }
+
+  async function renderTemplatesModal() {
+    const st = await readDbState();
+    const custom = Array.isArray(st.noteTemplates) ? st.noteTemplates : [];
+    const builtWrap = document.getElementById('tplBuiltInList');
+    if (builtWrap) {
+      builtWrap.innerHTML = '';
+      BUILTIN_TEMPLATES.forEach(tpl => {
+        const b = document.createElement('button');
+        b.type = 'button';
+        b.style.cssText = 'padding:10px;border-radius:12px;border:1px solid #cbd5e1;background:#f8fafc;text-align:left;cursor:pointer;display:flex;flex-direction:column;gap:3px';
+        b.innerHTML = `<span style="font-size:12px;font-weight:800;color:#0f172a">${tpl.title}</span><span style="font-size:10px;font-weight:600;color:#64748b">${tpl.type === 'checklist' ? 'Checklist' : 'Text Note'}</span>`;
+        b.addEventListener('click', () => applyTemplateToNewNote(tpl));
+        builtWrap.appendChild(b);
+      });
+    }
+    const custWrap = document.getElementById('tplCustomList');
+    if (custWrap) {
+      custWrap.innerHTML = '';
+      if (!custom.length) {
+        custWrap.innerHTML = '<div style="font-size:12px;color:#94a3b8;font-style:italic">No custom templates yet. Create or upload one below.</div>';
+        return;
+      }
+      custom.forEach(tpl => {
+        const row = document.createElement('div');
+        row.dataset.tplRow = '1'; row.style.cssText = 'display:flex;align-items:center;gap:6px;padding:8px 10px;border-radius:10px;border:1px solid #cbd5e1;background:#ffffff';
+        const useBtn = document.createElement('button');
+        useBtn.type = 'button';
+        useBtn.style.cssText = 'flex:1;text-align:left;background:none;border:none;cursor:pointer;padding:0';
+        useBtn.innerHTML = `<div style="font-size:12px;font-weight:800;color:#0f172a">${tpl.title}</div><div style="font-size:10px;color:#64748b">${tpl.type === 'checklist' ? 'Checklist' : 'Text Note'}</div>`;
+        useBtn.addEventListener('click', () => applyTemplateToNewNote(tpl));
+        const delBtn = document.createElement('button');
+        delBtn.type = 'button';
+        delBtn.textContent = 'Delete';
+        delBtn.style.cssText = 'padding:4px 8px;border-radius:8px;border:1px solid #fecdd3;background:#fff1f2;color:#be123c;font-size:11px;font-weight:700;cursor:pointer';
+        delBtn.addEventListener('click', async () => {
+          const cur = await readDbState();
+          cur.noteTemplates = (cur.noteTemplates || []).filter(x => x.id !== tpl.id);
+          await writeDbState(cur);
+          renderTemplatesModal();
+        });
+        row.appendChild(useBtn);
+        row.appendChild(delBtn);
+        custWrap.appendChild(row);
+      });
+    }
+  }
+
+  // Wire buttons
+  const openBtn = document.getElementById('snTemplatesBtn');
+  if (openBtn) openBtn.addEventListener('click', () => {
+    const m = document.getElementById('psTemplatesModal');
+    const st = document.getElementById('tplStatusMsg');
+    if (st) st.style.display = 'none';
+    if (m) m.classList.remove('hidden');
+    renderTemplatesModal();
+  });
+
+  const closeBtn = document.getElementById('closePsTemplatesBtn');
+  if (closeBtn) closeBtn.addEventListener('click', () => {
+    const m = document.getElementById('psTemplatesModal');
+    if (m) m.classList.add('hidden');
+  });
+
+  const bodyInput = document.getElementById('snPageBodyInput');
+  if (bodyInput) {
+    bodyInput.addEventListener('input', renderChecklistFromTextarea);
+    bodyInput.addEventListener('change', renderChecklistFromTextarea);
+  }
+  const addCheckBtn = document.getElementById('snAddCheckBtn');
+  const newCheckInp = document.getElementById('snNewCheckInput');
+  if (addCheckBtn && newCheckInp && bodyInput) {
+    const addItem = () => {
+      const txt = newCheckInp.value.trim();
+      if (!txt) return;
+      const cur = bodyInput.value.trimEnd();
+      bodyInput.value = cur ? `${cur}\n- [ ] ${txt}` : `- [ ] ${txt}`;
+      newCheckInp.value = '';
+      bodyInput.dispatchEvent(new Event('input', { bubbles: true }));
+      renderChecklistFromTextarea();
+    };
+    addCheckBtn.addEventListener('click', addItem);
+    newCheckInp.addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); addItem(); } });
+  }
+
+  const createBtn = document.getElementById('tplCreateBtn');
+  if (createBtn) createBtn.addEventListener('click', async () => {
+    const title = (document.getElementById('tplNewTitleInput')?.value || '').trim();
+    const type = (document.getElementById('tplNewTypeSelect')?.value || 'checklist');
+    const rawBody = (document.getElementById('tplNewBodyInput')?.value || '').trim();
+    if (!title) { setTplStatus('Please enter a template name.', true); return; }
+    const st = await readDbState();
+    if (!Array.isArray(st.noteTemplates)) st.noteTemplates = [];
+    st.noteTemplates.unshift({
+      id: 'tpl_' + Date.now(),
+      title,
+      type,
+      body: formatChecklistBody(rawBody, type === 'checklist'),
+      createdAt: new Date().toISOString()
+    });
+    await writeDbState(st);
+    document.getElementById('tplNewTitleInput').value = '';
+    document.getElementById('tplNewBodyInput').value = '';
+    setTplStatus(`Saved template "${title}"!`);
+    renderTemplatesModal();
+  });
+
+  const saveAsTplBtn = document.getElementById('snSaveAsTemplateBtn');
+  if (saveAsTplBtn) saveAsTplBtn.addEventListener('click', async () => {
+    const title = (document.getElementById('snPageTitleInput')?.value || '').trim() || 'My Note Template';
+    const body = (document.getElementById('snPageBodyInput')?.value || '').trim();
+    const isChecklist = /^-\s*\[[ xX]\]/m.test(body);
+    const st = await readDbState();
+    if (!Array.isArray(st.noteTemplates)) st.noteTemplates = [];
+    st.noteTemplates.unshift({
+      id: 'tpl_' + Date.now(),
+      title,
+      type: isChecklist ? 'checklist' : 'text',
+      body,
+      createdAt: new Date().toISOString()
+    });
+    await writeDbState(st);
+    const dSt = document.getElementById('snDictateStatus');
+    if (dSt) dSt.textContent = `Saved "${title}" as a reusable template!`;
+  });
+
+  const uploadInp = document.getElementById('tplUploadInput');
+  if (uploadInp) uploadInp.addEventListener('change', async (e) => {
+    const file = e.target.files && e.target.files[0];
+    if (!file) return;
+    try {
+      const text = await file.text();
+      let title = file.name.replace(/\.(txt|md|json)$/i, '').replace(/[-_]+/g, ' ').trim() || 'Uploaded Template';
+      let type = 'text';
+      let body = text.trim();
+      if (/\.json$/i.test(file.name)) {
+        const parsed = JSON.parse(text);
+        if (parsed && parsed.title) title = String(parsed.title);
+        if (parsed && parsed.type === 'checklist') type = 'checklist';
+        if (parsed && typeof parsed.body === 'string') body = parsed.body;
+      } else {
+        const looksChecklist = /^\s*(-\s*\[[ xX]\]|[-*•]\s+)/m.test(text);
+        if (looksChecklist) {
+          type = 'checklist';
+          body = formatChecklistBody(text, true);
+        }
+      }
+      const st = await readDbState();
+      if (!Array.isArray(st.noteTemplates)) st.noteTemplates = [];
+      st.noteTemplates.unshift({ id: 'tpl_' + Date.now(), title, type, body, createdAt: new Date().toISOString() });
+      await writeDbState(st);
+      setTplStatus(`Uploaded template "${title}"!`);
+      renderTemplatesModal();
+    } catch (err) {
+      setTplStatus('Could not read template file.', true);
+    }
+    e.target.value = '';
+  });
+
+  // Initial render when Snap Notes tab is clicked
+  document.querySelectorAll('#v15BottomNav [data-v15-tab="notes"], #snPrevPageBtn, #snNextPageBtn, #snNewPageBtn').forEach(el => {
+    el.addEventListener('click', () => setTimeout(renderChecklistFromTextarea, 180));
+  });
+  setTimeout(renderChecklistFromTextarea, 400);
+})();
+</script>
+
 </body>
 </html>
