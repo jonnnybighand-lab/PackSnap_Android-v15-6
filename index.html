@@ -1,10 +1,10 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <!-- PackSnap v16.5 iPhone -->
+  <!-- PackSnap v16.6 iPhone -->
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
-  <title>PackSnap — Storage Inventory &amp; Declutter Organizer (v16.5 iPhone)</title>
+  <title>PackSnap — Storage Inventory &amp; Declutter Organizer (v16.6 iPhone)</title>
   <meta name="theme-color" content="#4f46e5" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="mobile-web-app-capable" content="yes" />
@@ -794,7 +794,7 @@ body{padding-bottom:calc(74px + env(safe-area-inset-bottom))}
 #psTeachWizModal{z-index:116 !important}
 
 
-/* PackSnap v16.5 Focus / Blur BG Center Target Ring */
+/* PackSnap v16.6 Focus / Blur BG Center Target Ring */
 #tpFocusRing{
   position:absolute;left:50%;top:50%;width:52%;height:66%;
   transform:translate(-50%,-50%);border-radius:9999px;
@@ -833,7 +833,7 @@ body{padding-bottom:calc(74px + env(safe-area-inset-bottom))}
           </svg>
         </div>
         <div class="leading-tight">
-          <div class="flex items-center gap-1.5"><span class="font-bold text-base tracking-tight">PackSnap</span><span class="text-[10px] font-bold px-1.5 py-0.5 rounded-full bg-indigo-50 text-indigo-700 dark:bg-indigo-500/20 dark:text-indigo-200 border border-indigo-200/70 dark:border-indigo-500/30">v16.5 iPhone</span></div>
+          <div class="flex items-center gap-1.5"><span class="font-bold text-base tracking-tight">PackSnap</span><span class="text-[10px] font-bold px-1.5 py-0.5 rounded-full bg-indigo-50 text-indigo-700 dark:bg-indigo-500/20 dark:text-indigo-200 border border-indigo-200/70 dark:border-indigo-500/30">v16.6 iPhone</span></div>
           <div class="text-[11px] text-slate-500 dark:text-slate-400 hidden sm:block">Storage Inventory &amp; Declutter</div>
         </div>
       </button>
@@ -1836,14 +1836,63 @@ body{padding-bottom:calc(74px + env(safe-area-inset-bottom))}
           <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" d="M18 6 6 18M6 6l12 12" /></svg>
         </button>
       </div>
-      <div class="flex flex-wrap items-center justify-between gap-2 px-5 py-3 bg-slate-50 dark:bg-slate-800/50 border-b border-slate-200 dark:border-slate-800">
-        <div class="flex items-center gap-2">
+      <div style="display:flex;flex-direction:column;gap:8px;padding:10px 16px;background:#f8fafc;border-bottom:1px solid #e2e8f0" class="dark:bg-slate-800/50 dark:border-slate-800">
+        <div style="display:flex;flex-wrap:wrap;align-items:center;gap:6px">
           <button id="inboxSnapAnotherBtn" type="button" class="h-9 px-3 rounded-xl bg-amber-500 hover:bg-amber-600 text-white text-xs font-bold flex items-center gap-1.5">+ Snap Another</button>
+          <button id="inboxSelectAllBtn" type="button" style="height:36px;padding:0 10px;border-radius:10px;border:1px solid #cbd5e1;background:#ffffff;color:#1e293b;font-size:12px;font-weight:700;cursor:pointer">Select All</button>
           <button id="inboxScanSelectedBtn" type="button" class="h-9 px-3 rounded-xl bg-indigo-600 hover:bg-indigo-700 disabled:opacity-40 text-white text-xs font-bold" disabled>Scan Selected (0)</button>
+          <button id="inboxDeleteSelectedBtn" type="button" disabled style="height:36px;padding:0 10px;border-radius:10px;border:1px solid #fecdd3;background:#fff1f2;color:#be123c;font-size:12px;font-weight:700;cursor:pointer;opacity:0.45">Delete (0)</button>
         </div>
-        <span class="text-[11px] text-slate-500 dark:text-slate-400">Tip: Bookmark <code>?quicksnap=1</code> for a 1-tap camera icon.</span>
+        <div id="inboxBulkMoveRow" style="display:none;align-items:center;gap:6px;flex-wrap:wrap">
+          <select id="inboxBulkBoxSelect" style="flex:1;min-width:130px;height:36px;padding:0 10px;border-radius:10px;border:1px solid #cbd5e1;background:#ffffff;color:#0f172a;font-size:12px;font-weight:700"></select>
+          <button id="inboxMoveSelectedBtn" type="button" style="height:36px;padding:0 12px;border-radius:10px;border:none;background:#059669;color:#ffffff;font-size:12px;font-weight:700;cursor:pointer">Move Selected to Box</button>
+        </div>
       </div>
       <div id="inboxGrid" class="p-5 overflow-y-auto grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-3.5"></div>
+    </div>
+  </div>
+
+
+  <!-- MODAL: Unsorted Inbox Item Detail Sheet (v16.6) -->
+  <div id="inboxDetailModal" class="hidden fixed inset-0 bg-slate-950/75 backdrop-blur-sm flex items-center justify-center p-3" style="z-index:85">
+    <div style="background:#ffffff;border-radius:20px;width:100%;max-width:440px;max-height:90vh;display:flex;flex-direction:column;overflow:hidden;box-shadow:0 20px 50px rgba(0,0,0,0.45);border:1px solid #e2e8f0" class="dark:bg-slate-900 dark:border-slate-700">
+      <div style="display:flex;align-items:center;justify-content:space-between;padding:12px 16px;border-bottom:1px solid #e2e8f0" class="dark:border-slate-800">
+        <div>
+          <h3 style="font-weight:800;font-size:15px;margin:0;color:#0f172a" class="dark:text-white">Unsorted Snap Details</h3>
+          <div id="idDetailTime" style="font-size:11px;color:#64748b"></div>
+        </div>
+        <button id="closeInboxDetailBtn" type="button" style="height:34px;width:34px;border-radius:10px;border:1px solid #cbd5e1;background:#f8fafc;color:#0f172a;font-size:18px;font-weight:700;cursor:pointer" aria-label="Close">&times;</button>
+      </div>
+      <div style="padding:14px 16px;overflow-y:auto;display:flex;flex-direction:column;gap:12px">
+        <div style="position:relative;border-radius:14px;overflow:hidden;background:#0f172a;height:210px">
+          <img id="idDetailImg" src="" alt="Snap preview" style="width:100%;height:100%;object-fit:contain;display:block" />
+        </div>
+        <div>
+          <label for="idDetailNoteInput" style="display:block;font-size:12px;font-weight:700;color:#334155;margin-bottom:4px" class="dark:text-slate-300">Note / Condition (preserved separately from AI)</label>
+          <textarea id="idDetailNoteInput" rows="2" placeholder="Add a note about this item..." style="width:100%;padding:8px 10px;border-radius:10px;border:1px solid #cbd5e1;background:#f8fafc;color:#0f172a;font-size:13px" class="dark:bg-slate-800 dark:text-white dark:border-slate-700"></textarea>
+        </div>
+        <div id="idDetailAiWrap" style="display:none;padding:8px 10px;border-radius:10px;background:#eef2ff;border:1px solid #c7d2fe;font-size:12px;color:#3730a3"></div>
+        <div id="idDetailAudioWrap" style="display:none;padding:10px;border-radius:12px;background:#f3e8ff;border:1px solid #d8b4fe;flex-direction:column;gap:6px">
+          <div style="display:flex;align-items:center;justify-content:space-between;gap:8px">
+            <span style="font-size:12px;font-weight:700;color:#6b21a8">🎙 Attached Voice Note</span>
+            <button id="idDetailDelAudioBtn" type="button" style="font-size:11px;font-weight:700;padding:4px 8px;border-radius:8px;border:1px solid #fecdd3;background:#fff1f2;color:#be123c;cursor:pointer">Delete Audio</button>
+          </div>
+          <audio id="idDetailAudioEl" controls preload="none" style="width:100%;height:34px"></audio>
+        </div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap">
+          <button id="idDetailDictateBtn" type="button" style="flex:1;min-width:130px;height:40px;border-radius:12px;border:1px solid #c084fc;background:#f3e8ff;color:#6b21a8;font-size:12px;font-weight:800;cursor:pointer">🎙 Record / Dictate Note</button>
+          <button id="idDetailMatchBtn" type="button" style="flex:1;min-width:120px;height:40px;border-radius:12px;border:none;background:#7c3aed;color:#ffffff;font-size:12px;font-weight:800;cursor:pointer">🔍 Match Offline</button>
+        </div>
+        <div id="idDetailVoiceStatus" style="display:none;font-size:11px;font-weight:600;color:#6b21a8"></div>
+        <div style="display:flex;gap:8px;align-items:center;padding-top:4px;border-top:1px solid #e2e8f0" class="dark:border-slate-800">
+          <select id="idDetailBoxSelect" style="flex:1;height:42px;padding:0 10px;border-radius:12px;border:1px solid #cbd5e1;background:#ffffff;color:#0f172a;font-size:13px;font-weight:700"></select>
+          <button id="idDetailSaveBoxBtn" type="button" style="height:42px;padding:0 14px;border-radius:12px;border:none;background:#059669;color:#ffffff;font-size:13px;font-weight:800;cursor:pointer">Save to Box</button>
+        </div>
+        <div style="display:flex;gap:8px">
+          <button id="idDetailScanBtn" type="button" style="flex:1;height:40px;border-radius:12px;border:none;background:#4f46e5;color:#ffffff;font-size:12px;font-weight:800;cursor:pointer">Scan &amp; Assign (AI)</button>
+          <button id="idDetailDeleteBtn" type="button" style="height:40px;padding:0 14px;border-radius:12px;border:1px solid #fecdd3;background:#fff1f2;color:#be123c;font-size:12px;font-weight:800;cursor:pointer">Delete</button>
+        </div>
+      </div>
     </div>
   </div>
 
@@ -6370,6 +6419,27 @@ body{padding-bottom:calc(74px + env(safe-area-inset-bottom))}
         const n = selectedInboxIds.size;
         btn.disabled = n === 0;
         btn.textContent = `Scan Selected (${n})`;
+        const delBtn = document.getElementById('inboxDeleteSelectedBtn');
+        if (delBtn) {
+          delBtn.disabled = n === 0;
+          delBtn.style.opacity = n === 0 ? '0.45' : '1';
+          delBtn.textContent = `Delete (${n})`;
+        }
+        const bulkRow = document.getElementById('inboxBulkMoveRow');
+        const bulkSel = document.getElementById('inboxBulkBoxSelect');
+        if (bulkRow) bulkRow.style.display = n > 0 ? 'flex' : 'none';
+        if (bulkSel && n > 0) {
+          const curVal = bulkSel.value;
+          const opts = data.boxes.length
+            ? data.boxes.map(b => `<option value="${esc(b.id)}">${esc(b.name)}</option>`).join('')
+            : `<option value="__create_box1__">Box 1 (auto-create)</option>`;
+          bulkSel.innerHTML = opts;
+          if (curVal && Array.from(bulkSel.options).some(o => o.value === curVal)) bulkSel.value = curVal;
+        }
+        const selAllBtn = document.getElementById('inboxSelectAllBtn');
+        if (selAllBtn) {
+          selAllBtn.textContent = (data.unsortedInbox.length > 0 && n === data.unsortedInbox.length) ? 'Clear' : 'Select All';
+        }
       }
 
       function renderInboxModal() {
@@ -6385,29 +6455,67 @@ body{padding-bottom:calc(74px + env(safe-area-inset-bottom))}
         }
         grid.innerHTML = data.unsortedInbox.map(sn => {
           const checked = selectedInboxIds.has(sn.id);
+          const hasAudio = !!(sn.voiceNoteAudio && sn.voiceNoteAudio.dataUrl);
+          const borderStyle = checked ? 'border:2px solid #4f46e5;box-shadow:0 0 0 3px rgba(79,70,229,0.2);' : 'border:1px solid #cbd5e1;';
           return `
-            <div class="rounded-2xl overflow-hidden border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/60 flex flex-col" data-snid="${esc(sn.id)}">
-              <div class="relative" style="height:160px;background:#0f172a">
-                <img src="${esc(sn.thumbDataUrl)}" alt="Quick Snap" style="width:100%;height:100%;object-fit:cover;display:block" />
-                <label class="absolute top-2 left-2 w-7 h-7 rounded-lg bg-white/90 flex items-center justify-center shadow cursor-pointer" title="Select for batch scan">
-                  <input type="checkbox" class="inbox-select-cb" data-snid="${esc(sn.id)}" ${checked ? 'checked' : ''} />
+            <div class="inbox-snap-card" data-snid="${esc(sn.id)}" style="border-radius:16px;overflow:hidden;${borderStyle}background:#f8fafc;display:flex;flex-direction:column">
+              <div style="position:relative;height:165px;background:#0f172a;cursor:pointer" class="inbox-open-detail-area" data-snid="${esc(sn.id)}">
+                <img src="${esc(sn.thumbDataUrl)}" alt="Quick Snap — tap for details" style="width:100%;height:100%;object-fit:cover;display:block" />
+                <label class="inbox-cb-wrap" style="position:absolute;top:8px;left:8px;z-index:10;width:32px;height:32px;border-radius:10px;background:${checked ? '#4f46e5' : 'rgba(255,255,255,0.94)'};display:flex;align-items:center;justify-content:center;box-shadow:0 2px 6px rgba(0,0,0,0.35);cursor:pointer;border:1px solid ${checked ? '#4338ca' : '#94a3b8'}" title="Select snap">
+                  <input type="checkbox" class="inbox-select-cb" data-snid="${esc(sn.id)}" ${checked ? 'checked' : ''} style="width:18px;height:18px;accent-color:#4f46e5;cursor:pointer" />
                 </label>
-                <button type="button" class="inbox-del-btn absolute top-2 right-2 w-7 h-7 rounded-full bg-slate-900/80 hover:bg-rose-600 text-white text-sm font-bold flex items-center justify-center" data-snid="${esc(sn.id)}" title="Delete snap" aria-label="Delete snap">&times;</button>
+                <button type="button" class="inbox-del-btn" data-snid="${esc(sn.id)}" title="Delete snap" aria-label="Delete snap" style="position:absolute;top:8px;right:8px;z-index:10;width:32px;height:32px;border-radius:9999px;border:1px solid rgba(255,255,255,0.25);background:rgba(15,23,42,0.85);color:#ffffff;font-size:18px;font-weight:700;display:flex;align-items:center;justify-content:center;cursor:pointer;box-shadow:0 2px 6px rgba(0,0,0,0.35)">&times;</button>
+                <span style="position:absolute;bottom:8px;right:8px;z-index:5;padding:3px 8px;border-radius:8px;background:rgba(15,23,42,0.78);color:#f8fafc;font-size:10px;font-weight:700;pointer-events:none">Tap for details</span>
               </div>
-              <div class="p-3 space-y-2 flex-1 flex flex-col">
-                <div class="text-[11px] font-medium text-slate-500 dark:text-slate-400 tabular-nums">${esc(formatInboxTime(sn.createdAt))}</div>
-                <input type="text" class="inbox-note-input w-full h-9 px-2.5 rounded-lg bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-xs" placeholder="Quick note (optional)..." value="${esc(sn.note || '')}" data-snid="${esc(sn.id)}" />
-                <button type="button" class="inbox-match-btn" data-snid="${esc(sn.id)}" title="Match against saved items offline (no AI)">Match Offline</button><button type="button" class="inbox-save-direct-btn" data-snid="${esc(sn.id)}" title="Save straight to box without AI scan">Save to Box</button><button type="button" class="inbox-scan-one-btn mt-auto w-full h-9 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold" data-snid="${esc(sn.id)}">Scan &amp; Assign</button>
+              <div style="padding:10px 12px;display:flex;flex-direction:column;gap:8px;flex:1">
+                <div style="font-size:11px;font-weight:600;color:#64748b">${esc(formatInboxTime(sn.createdAt))}</div>
+                <input type="text" class="inbox-note-input" placeholder="Quick note (optional)..." value="${esc(sn.note || '')}" data-snid="${esc(sn.id)}" style="width:100%;height:36px;padding:0 10px;border-radius:10px;border:1px solid #cbd5e1;background:#ffffff;color:#0f172a;font-size:12px" />
+                ${sn.aiDescription ? `<div style="font-size:11px;padding:4px 8px;border-radius:8px;background:#eef2ff;color:#3730a3"><strong>AI:</strong> ${esc(sn.aiDescription)}</div>` : ''}
+                ${hasAudio ? `<div class="ps-vn-player" style="width:100%;justify-content:space-between;flex-wrap:wrap"><button type="button" class="inbox-vn-play-btn" data-snid="${esc(sn.id)}" style="background:none;border:none;color:inherit;font-size:11px;font-weight:800;cursor:pointer;padding:2px 0">▶ Play Voice Note${sn.voiceNoteAudio.durationSec ? ` (${sn.voiceNoteAudio.durationSec}s)` : ''}</button><audio controls preload="none" src="${esc(sn.voiceNoteAudio.dataUrl)}" class="hidden inbox-vn-audio" data-snid="${esc(sn.id)}" style="width:100%;height:30px"></audio></div>` : ''}
+                <div style="display:flex;gap:6px;flex-wrap:wrap">
+                  <button type="button" class="inbox-open-btn" data-snid="${esc(sn.id)}" style="flex:1;min-width:90px;height:34px;border-radius:10px;border:1px solid #cbd5e1;background:#ffffff;color:#0f172a;font-size:11px;font-weight:800;cursor:pointer">Details / Note</button>
+                  <button type="button" class="inbox-match-btn" data-snid="${esc(sn.id)}" style="flex:1;min-width:95px;height:34px;border-radius:10px;border:none;background:#7c3aed;color:#ffffff;font-size:11px;font-weight:800;cursor:pointer">Match Offline</button>
+                </div>
+                <div style="display:flex;gap:6px;margin-top:auto">
+                  <button type="button" class="inbox-save-direct-btn" data-snid="${esc(sn.id)}" style="flex:1;height:36px;border-radius:10px;border:none;background:#059669;color:#ffffff;font-size:12px;font-weight:800;cursor:pointer">Save to Box</button>
+                  <button type="button" class="inbox-scan-one-btn" data-snid="${esc(sn.id)}" style="flex:1;height:36px;border-radius:10px;border:none;background:#4f46e5;color:#ffffff;font-size:12px;font-weight:800;cursor:pointer">Scan &amp; Assign</button>
+                </div>
               </div>
             </div>
           `;
         }).join('');
 
         grid.querySelectorAll('.inbox-select-cb').forEach(cb => {
+          cb.addEventListener('click', (e) => e.stopPropagation());
           cb.addEventListener('change', () => {
             if (cb.checked) selectedInboxIds.add(cb.dataset.snid);
             else selectedInboxIds.delete(cb.dataset.snid);
-            updateInboxSelectedBtn();
+            renderInboxModal();
+          });
+        });
+        grid.querySelectorAll('.inbox-cb-wrap').forEach(lbl => {
+          lbl.addEventListener('click', (e) => e.stopPropagation());
+        });
+        grid.querySelectorAll('.inbox-open-detail-area, .inbox-open-btn').forEach(el => {
+          el.addEventListener('click', (e) => {
+            if (e.target.closest('.inbox-cb-wrap') || e.target.closest('.inbox-del-btn')) return;
+            openInboxDetailModal(el.dataset.snid);
+          });
+        });
+        grid.querySelectorAll('.inbox-vn-play-btn').forEach(btn => {
+          btn.addEventListener('click', (e) => {
+            e.stopPropagation();
+            const id = btn.dataset.snid;
+            const aud = grid.querySelector(`.inbox-vn-audio[data-snid="${id}"]`);
+            if (!aud) return;
+            aud.classList.remove('hidden');
+            if (aud.paused) {
+              aud.play().catch(() => {});
+              btn.textContent = '⏸ Pause Voice Note';
+            } else {
+              aud.pause();
+              btn.textContent = '▶ Play Voice Note';
+            }
           });
         });
         grid.querySelectorAll('.inbox-note-input').forEach(inp => {
@@ -6433,7 +6541,8 @@ body{padding-bottom:calc(74px + env(safe-area-inset-bottom))}
           inp.addEventListener('blur', () => saveInboxNote(true));
         });
         grid.querySelectorAll('.inbox-del-btn').forEach(btn => {
-          btn.addEventListener('click', () => {
+          btn.addEventListener('click', (e) => {
+            e.stopPropagation();
             const id = btn.dataset.snid;
             data.unsortedInbox = data.unsortedInbox.filter(x => x.id !== id);
             selectedInboxIds.delete(id);
@@ -6450,7 +6559,7 @@ body{padding-bottom:calc(74px + env(safe-area-inset-bottom))}
           });
         });
         grid.querySelectorAll('.inbox-save-direct-btn').forEach(btn => {
-          btn.addEventListener('click', () => saveInboxSnapDirectly(btn.dataset.snid));
+          btn.addEventListener('click', () => openInboxDetailModal(btn.dataset.snid));
         });
         grid.querySelectorAll('.inbox-scan-one-btn').forEach(btn => {
           btn.addEventListener('click', () => sendInboxSnapsToScan([btn.dataset.snid]));
@@ -6458,12 +6567,79 @@ body{padding-bottom:calc(74px + env(safe-area-inset-bottom))}
         updateInboxSelectedBtn();
       }
 
-            function saveInboxSnapDirectly(snId) {
+      // Unsorted Inbox Detail Sheet Controller (v16.6)
+      let activeInboxDetailId = null;
+      let idDetailRec = null;
+      let idDetailStream = null;
+      let idDetailChunks = [];
+      let idDetailRecStart = 0;
+
+      function stopIdDetailRecording(save) {
+        const btn = document.getElementById('idDetailDictateBtn');
+        const st = document.getElementById('idDetailVoiceStatus');
+        if (btn) { btn.textContent = '🎙 Record / Dictate Note'; btn.style.background = '#f3e8ff'; btn.style.color = '#6b21a8'; }
+        if (idDetailRec && idDetailRec.state !== 'inactive') {
+          if (!save) idDetailRec.onstop = () => { if (idDetailStream) idDetailStream.getTracks().forEach(t => t.stop()); idDetailStream = null; idDetailRec = null; };
+          try { idDetailRec.stop(); } catch (e) {}
+        } else if (idDetailStream) {
+          try { idDetailStream.getTracks().forEach(t => t.stop()); } catch (e) {}
+          idDetailStream = null;
+        }
+        if (st && !save) st.style.display = 'none';
+      }
+
+      function openInboxDetailModal(snId) {
         ensureInboxArray();
         const sn = data.unsortedInbox.find(x => x.id === snId);
         if (!sn) return;
-        // Prefer currently active Tripod box if valid, else first existing box, else auto-create Box 1
-        let targetBox = (tpActiveBoxId && tpActiveBoxId !== '__inbox__') ? getBoxById(tpActiveBoxId) : null;
+        activeInboxDetailId = snId;
+        const m = document.getElementById('inboxDetailModal');
+        document.getElementById('idDetailTime').textContent = formatInboxTime(sn.createdAt);
+        document.getElementById('idDetailImg').src = sn.thumbDataUrl || sn.apiDataUrl || '';
+        document.getElementById('idDetailNoteInput').value = sn.note || '';
+        const aiWrap = document.getElementById('idDetailAiWrap');
+        if (aiWrap) {
+          if (sn.aiDescription) {
+            aiWrap.textContent = `AI: ${sn.aiDescription}`;
+            aiWrap.style.display = 'block';
+          } else {
+            aiWrap.style.display = 'none';
+          }
+        }
+        const audWrap = document.getElementById('idDetailAudioWrap');
+        const audEl = document.getElementById('idDetailAudioEl');
+        if (audWrap && audEl) {
+          if (sn.voiceNoteAudio && sn.voiceNoteAudio.dataUrl) {
+            audEl.src = sn.voiceNoteAudio.dataUrl;
+            audWrap.style.display = 'flex';
+          } else {
+            audEl.removeAttribute('src');
+            audWrap.style.display = 'none';
+          }
+        }
+        const boxSel = document.getElementById('idDetailBoxSelect');
+        if (boxSel) {
+          boxSel.innerHTML = data.boxes.length
+            ? data.boxes.map(b => `<option value="${esc(b.id)}">${esc(b.name)}</option>`).join('')
+            : `<option value="__create_box1__">Box 1 (auto-create)</option>`;
+        }
+        m.classList.remove('hidden');
+      }
+
+      function closeInboxDetailModal() {
+        stopIdDetailRecording(false);
+        const m = document.getElementById('inboxDetailModal');
+        if (m) m.classList.add('hidden');
+        activeInboxDetailId = null;
+      }
+
+      function saveInboxSnapDirectly(snId, chosenBoxId) {
+        ensureInboxArray();
+        const sn = data.unsortedInbox.find(x => x.id === snId);
+        if (!sn) return;
+        // Prefer explicit box choice from Inbox picker, else active Tripod box, else first existing box, else create Box 1
+        let targetBox = (chosenBoxId && chosenBoxId !== '__create_box1__') ? getBoxById(chosenBoxId) : null;
+        if (!targetBox && tpActiveBoxId && tpActiveBoxId !== '__inbox__') targetBox = getBoxById(tpActiveBoxId);
         if (!targetBox && data.boxes.length > 0) targetBox = data.boxes[0];
         if (!targetBox) {
           targetBox = {
@@ -6492,6 +6668,8 @@ body{padding-bottom:calc(74px + env(safe-area-inset-bottom))}
           packed: true,
           notes: extraNote || '',
           thumb: sn.thumbDataUrl || null,
+          aiDescription: sn.aiDescription || '',
+          voiceNoteAudio: sn.voiceNoteAudio || null,
           createdAt: new Date().toISOString()
         };
         data.items.unshift(newItem);
@@ -7879,6 +8057,163 @@ body{padding-bottom:calc(74px + env(safe-area-inset-bottom))}
       document.getElementById('inputQuickSnap').addEventListener('change', handleQuickSnapFile);
       document.getElementById('openInboxBannerBtn').addEventListener('click', openInboxModal);
       document.getElementById('closeInboxModalBtn').addEventListener('click', closeInboxModal);
+
+      // PackSnap v16.6: Unsorted Inbox Detail Sheet & Bulk Select/Move/Delete wiring
+      (function wireV166Inbox() {
+        const selAllBtn = document.getElementById('inboxSelectAllBtn');
+        if (selAllBtn) selAllBtn.addEventListener('click', () => {
+          ensureInboxArray();
+          if (selectedInboxIds.size === data.unsortedInbox.length && data.unsortedInbox.length > 0) {
+            selectedInboxIds.clear();
+          } else {
+            data.unsortedInbox.forEach(sn => selectedInboxIds.add(sn.id));
+          }
+          renderInboxModal();
+        });
+        const delSelBtn = document.getElementById('inboxDeleteSelectedBtn');
+        if (delSelBtn) delSelBtn.addEventListener('click', () => {
+          if (selectedInboxIds.size === 0) return;
+          const cnt = selectedInboxIds.size;
+          data.unsortedInbox = data.unsortedInbox.filter(sn => !selectedInboxIds.has(sn.id));
+          selectedInboxIds.clear();
+          persistData();
+          renderInboxBanner();
+          renderInboxModal();
+          showToast(`Deleted ${cnt} snap${cnt === 1 ? '' : 's'}.`);
+        });
+        const moveSelBtn = document.getElementById('inboxMoveSelectedBtn');
+        if (moveSelBtn) moveSelBtn.addEventListener('click', () => {
+          const ids = Array.from(selectedInboxIds);
+          if (!ids.length) return;
+          const boxId = (document.getElementById('inboxBulkBoxSelect') || {}).value || '__create_box1__';
+          ids.forEach(id => saveInboxSnapDirectly(id, boxId));
+          selectedInboxIds.clear();
+          renderInboxBanner();
+          renderInboxModal();
+          showToast(`Moved ${ids.length} snap${ids.length === 1 ? '' : 's'} to box.`);
+        });
+
+        const closeDet = document.getElementById('closeInboxDetailBtn');
+        if (closeDet) closeDet.addEventListener('click', closeInboxDetailModal);
+        const noteInp = document.getElementById('idDetailNoteInput');
+        if (noteInp) {
+          const saveDetNote = () => {
+            if (!activeInboxDetailId) return;
+            const sn = data.unsortedInbox.find(x => x.id === activeInboxDetailId);
+            if (!sn) return;
+            sn.note = noteInp.value.trim();
+            persistData();
+            renderInboxModal();
+          };
+          noteInp.addEventListener('input', saveDetNote);
+          noteInp.addEventListener('change', saveDetNote);
+        }
+        const delAud = document.getElementById('idDetailDelAudioBtn');
+        if (delAud) delAud.addEventListener('click', () => {
+          if (!activeInboxDetailId) return;
+          const sn = data.unsortedInbox.find(x => x.id === activeInboxDetailId);
+          if (!sn) return;
+          delete sn.voiceNoteAudio;
+          const audEl = document.getElementById('idDetailAudioEl');
+          const audWrap = document.getElementById('idDetailAudioWrap');
+          if (audEl) audEl.removeAttribute('src');
+          if (audWrap) audWrap.style.display = 'none';
+          persistData();
+          renderInboxModal();
+          showToast('Voice note audio deleted.');
+        });
+        const matchBtn = document.getElementById('idDetailMatchBtn');
+        if (matchBtn) matchBtn.addEventListener('click', () => {
+          const sn = data.unsortedInbox.find(x => x.id === activeInboxDetailId);
+          if (sn && window.psOpenOfflineMatch) {
+            closeInboxDetailModal();
+            window.psOpenOfflineMatch(sn.thumbDataUrl || sn.apiDataUrl, sn.id);
+          }
+        });
+        const saveBoxBtn = document.getElementById('idDetailSaveBoxBtn');
+        if (saveBoxBtn) saveBoxBtn.addEventListener('click', () => {
+          if (!activeInboxDetailId) return;
+          const boxId = (document.getElementById('idDetailBoxSelect') || {}).value || '__create_box1__';
+          const id = activeInboxDetailId;
+          closeInboxDetailModal();
+          saveInboxSnapDirectly(id, boxId);
+        });
+        const scanBtn = document.getElementById('idDetailScanBtn');
+        if (scanBtn) scanBtn.addEventListener('click', () => {
+          if (!activeInboxDetailId) return;
+          const id = activeInboxDetailId;
+          closeInboxDetailModal();
+          sendInboxSnapsToScan([id]);
+        });
+        const delBtn = document.getElementById('idDetailDeleteBtn');
+        if (delBtn) delBtn.addEventListener('click', () => {
+          if (!activeInboxDetailId) return;
+          const id = activeInboxDetailId;
+          data.unsortedInbox = data.unsortedInbox.filter(x => x.id !== id);
+          selectedInboxIds.delete(id);
+          closeInboxDetailModal();
+          persistData();
+          renderInboxBanner();
+          renderInboxModal();
+          showToast('Snap deleted.');
+        });
+        const dictBtn = document.getElementById('idDetailDictateBtn');
+        if (dictBtn) dictBtn.addEventListener('click', async () => {
+          const st = document.getElementById('idDetailVoiceStatus');
+          if (idDetailRec && idDetailRec.state === 'recording') {
+            stopIdDetailRecording(true);
+            return;
+          }
+          if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia || typeof MediaRecorder === 'undefined') {
+            if (st) { st.textContent = 'Audio recording not available on this device — type your note above.'; st.style.display = 'block'; }
+            return;
+          }
+          try {
+            idDetailStream = await navigator.mediaDevices.getUserMedia({ audio: true });
+            const mimes = ['audio/mp4', 'audio/webm;codecs=opus', 'audio/webm', 'audio/ogg'];
+            let chosen = '';
+            if (typeof MediaRecorder.isTypeSupported === 'function') {
+              for (const m of mimes) { if (MediaRecorder.isTypeSupported(m)) { chosen = m; break; } }
+            }
+            idDetailChunks = [];
+            idDetailRec = chosen ? new MediaRecorder(idDetailStream, { mimeType: chosen }) : new MediaRecorder(idDetailStream);
+            const actualMime = idDetailRec.mimeType || chosen || 'audio/mp4';
+            idDetailRecStart = Date.now();
+            idDetailRec.ondataavailable = (ev) => { if (ev.data && ev.data.size > 0) idDetailChunks.push(ev.data); };
+            idDetailRec.onstop = () => {
+              const durationSec = Math.max(1, Math.round((Date.now() - idDetailRecStart) / 1000));
+              const chunks = idDetailChunks.slice();
+              idDetailChunks = [];
+              if (idDetailStream) { try { idDetailStream.getTracks().forEach(t => t.stop()); } catch (e) {} idDetailStream = null; }
+              idDetailRec = null;
+              if (!chunks.length || !activeInboxDetailId) return;
+              const blob = new Blob(chunks, { type: actualMime });
+              const rdr = new FileReader();
+              rdr.onloadend = () => {
+                const sn = data.unsortedInbox.find(x => x.id === activeInboxDetailId);
+                if (!sn || typeof rdr.result !== 'string') return;
+                sn.voiceNoteAudio = { dataUrl: rdr.result, mime: actualMime, durationSec, createdAt: new Date().toISOString() };
+                const audEl = document.getElementById('idDetailAudioEl');
+                const audWrap = document.getElementById('idDetailAudioWrap');
+                if (audEl) audEl.src = rdr.result;
+                if (audWrap) audWrap.style.display = 'flex';
+                if (st) { st.textContent = `Voice note saved (${durationSec}s).`; st.style.display = 'block'; }
+                persistData();
+                renderInboxModal();
+              };
+              rdr.readAsDataURL(blob);
+            };
+            idDetailRec.start();
+            dictBtn.textContent = '⏹ Stop & Save Note';
+            dictBtn.style.background = '#9333ea';
+            dictBtn.style.color = '#ffffff';
+            if (st) { st.textContent = 'Recording voice note (works offline)… tap Stop & Save Note when done.'; st.style.display = 'block'; }
+          } catch (err) {
+            if (st) { st.textContent = 'Microphone permission needed to record audio notes.'; st.style.display = 'block'; }
+          }
+        });
+      })();
+
       document.getElementById('inboxModal').addEventListener('click', e => { if (e.target.id === 'inboxModal') closeInboxModal(); });
       document.getElementById('inboxSnapAnotherBtn').addEventListener('click', () => document.getElementById('inputQuickSnap').click());
       document.getElementById('inboxScanSelectedBtn').addEventListener('click', () => sendInboxSnapsToScan(Array.from(selectedInboxIds)));
@@ -8464,7 +8799,7 @@ body{padding-bottom:calc(74px + env(safe-area-inset-bottom))}
       }
 
 
-      // PackSnap v16.5: Tripod Mode Voice Notes (Text + Raw Audio, iPhone audio/mp4 & Android audio/webm)
+      // PackSnap v16.6: Tripod Mode Voice Notes (Text + Raw Audio, iPhone audio/mp4 & Android audio/webm)
       const TP_NOTE_MODES = ['both', 'text', 'audio'];
       const TP_NOTE_MODE_LABELS = {
         both: 'Note: Text + Audio',
@@ -9368,7 +9703,7 @@ body{padding-bottom:calc(74px + env(safe-area-inset-bottom))}
       document.getElementById('homeTripodModeBtn').addEventListener('click', openTripodModal);
       document.getElementById('closeTripodModalBtn').addEventListener('click', closeTripodModal);
 
-      // PackSnap v16.5: Wire Tripod Mode 🎙 Note & Note Mode buttons + Edit Item Delete Audio button
+      // PackSnap v16.6: Wire Tripod Mode 🎙 Note & Note Mode buttons + Edit Item Delete Audio button
       (function wireV165VoiceNoteUI() {
         const vnBtn = document.getElementById('tpVoiceNoteBtn');
         if (vnBtn) {
@@ -9575,7 +9910,7 @@ body{padding-bottom:calc(74px + env(safe-area-inset-bottom))}
         <div>
           <div class="flex items-center gap-2">
             <h2 class="text-base font-extrabold text-slate-900 dark:text-white">PackSnap Quick Guide</h2>
-            <span class="text-[10px] font-bold px-1.5 py-0.5 rounded bg-brand-50 dark:bg-indigo-500/20 text-brand-700 dark:text-indigo-200">v16.5 iPhone</span>
+            <span class="text-[10px] font-bold px-1.5 py-0.5 rounded bg-brand-50 dark:bg-indigo-500/20 text-brand-700 dark:text-indigo-200">v16.6 iPhone</span>
           </div>
           <p class="text-[11px] text-slate-500 dark:text-slate-400">100% offline plain-English instructions &amp; cheat sheet</p>
         </div>
@@ -9583,13 +9918,13 @@ body{padding-bottom:calc(74px + env(safe-area-inset-bottom))}
       </div>
       <div class="p-4 overflow-y-auto space-y-2.5">
         <div class="p-3 rounded-xl bg-indigo-50 dark:bg-indigo-950/50 border border-indigo-200 dark:border-indigo-800/70 text-xs text-indigo-900 dark:text-indigo-100">
-          <strong>Your Build: v16.5 iPhone (Safari)</strong> — Tuned with <code>webkitSpeechRecognition</code>, a large <strong>Tap to Speak / Resume</strong> bar if Safari pauses listening, <code>audio/mp4</code> voice memos, inline camera safety (<code>playsinline muted</code>), and iOS notch/home-bar safe-area padding.
+          <strong>Your Build: v16.6 iPhone (Safari)</strong> — Tuned with <code>webkitSpeechRecognition</code>, a large <strong>Tap to Speak / Resume</strong> bar if Safari pauses listening, <code>audio/mp4</code> voice memos, inline camera safety (<code>playsinline muted</code>), and iOS notch/home-bar safe-area padding.
         </div>
 
         <details data-help-sec="home">
           <summary>Home Screen Map</summary>
           <div class="ps-help-body space-y-1.5">
-            <p>• Use the 4-tab bottom bar (<strong>Boxes</strong>, <strong>Capture</strong>, <strong>Notes</strong>, <strong>Tools</strong>). Check the top badge (<strong>v16.5 iPhone</strong>) and the save pill: <strong>Saving…</strong> / <strong>Saved on device</strong>.</p>
+            <p>• Use the 4-tab bottom bar (<strong>Boxes</strong>, <strong>Capture</strong>, <strong>Notes</strong>, <strong>Tools</strong>). Check the top badge (<strong>v16.6 iPhone</strong>) and the save pill: <strong>Saving…</strong> / <strong>Saved on device</strong>.</p>
             <p>• Use <strong>Quick Snap</strong> for instant camera capture, <strong>Tripod Mode</strong> for hands-free voice packing, <strong>Scan Items</strong> for multi-photo/video scanning, and <strong>New Box</strong> to create storage bins.</p>
             <p>• Tap <strong>Backup</strong> in the top header anytime to download a JSON backup file.</p>
           </div>
@@ -10479,7 +10814,7 @@ body{padding-bottom:calc(74px + env(safe-area-inset-bottom))}
   </div>
 
 <script>
-      // PackSnap v16.5: Ensure Capture tab Offline Match & Teach Item buttons are always wired after DOM elements exist
+      // PackSnap v16.6: Ensure Capture tab Offline Match & Teach Item buttons are always wired after DOM elements exist
       (function wireLateV16Buttons() {
         const idBtn = document.getElementById('v162IdentifyBtn');
         if (idBtn && !idBtn.dataset.v164Wired) {
