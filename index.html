@@ -1,10 +1,10 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <!-- PackSnap v16.4 iPhone -->
+  <!-- PackSnap v16.5 iPhone -->
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
-  <title>PackSnap — Storage Inventory &amp; Declutter Organizer (v16.4 iPhone)</title>
+  <title>PackSnap — Storage Inventory &amp; Declutter Organizer (v16.5 iPhone)</title>
   <meta name="theme-color" content="#4f46e5" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="mobile-web-app-capable" content="yes" />
@@ -794,7 +794,7 @@ body{padding-bottom:calc(74px + env(safe-area-inset-bottom))}
 #psTeachWizModal{z-index:116 !important}
 
 
-/* PackSnap v16.4 Focus / Blur BG Center Target Ring */
+/* PackSnap v16.5 Focus / Blur BG Center Target Ring */
 #tpFocusRing{
   position:absolute;left:50%;top:50%;width:52%;height:66%;
   transform:translate(-50%,-50%);border-radius:9999px;
@@ -804,6 +804,10 @@ body{padding-bottom:calc(74px + env(safe-area-inset-bottom))}
 }
 #tpFocusRing.hidden{display:none !important}
 
+
+.ps-vn-player{display:inline-flex;align-items:center;gap:6px;margin-top:4px;padding:3px 8px;border-radius:10px;background:#f3e8ff;color:#6b21a8;font-size:11px;font-weight:700;border:1px solid #d8b4fe}
+.dark .ps-vn-player{background:rgba(168,85,247,0.18);color:#e9d5ff;border-color:rgba(192,132,252,0.4)}
+.ps-vn-player audio{height:26px;max-width:190px;vertical-align:middle}
 </style>
 </head>
 <body class="bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100 min-h-screen transition-colors duration-200">
@@ -829,7 +833,7 @@ body{padding-bottom:calc(74px + env(safe-area-inset-bottom))}
           </svg>
         </div>
         <div class="leading-tight">
-          <div class="flex items-center gap-1.5"><span class="font-bold text-base tracking-tight">PackSnap</span><span class="text-[10px] font-bold px-1.5 py-0.5 rounded-full bg-indigo-50 text-indigo-700 dark:bg-indigo-500/20 dark:text-indigo-200 border border-indigo-200/70 dark:border-indigo-500/30">v16.4 iPhone</span></div>
+          <div class="flex items-center gap-1.5"><span class="font-bold text-base tracking-tight">PackSnap</span><span class="text-[10px] font-bold px-1.5 py-0.5 rounded-full bg-indigo-50 text-indigo-700 dark:bg-indigo-500/20 dark:text-indigo-200 border border-indigo-200/70 dark:border-indigo-500/30">v16.5 iPhone</span></div>
           <div class="text-[11px] text-slate-500 dark:text-slate-400 hidden sm:block">Storage Inventory &amp; Declutter</div>
         </div>
       </button>
@@ -1551,6 +1555,13 @@ body{padding-bottom:calc(74px + env(safe-area-inset-bottom))}
           <label for="editItemNotes" class="block text-xs font-semibold text-slate-600 dark:text-slate-300 mb-1.5">Notes / Borrowed By / Moved</label>
           <input id="editItemNotes" type="text" placeholder="e.g., Borrowed by Sam, minor scratch, serial..." class="w-full h-11 px-3.5 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm focus:outline-none focus:ring-2 focus:ring-brand-500/40" />
         </div>
+        <div id="editItemVoiceNoteWrap" class="hidden p-2.5 rounded-xl border border-purple-200 dark:border-purple-800/60 space-y-2" style="background:rgba(168,85,247,0.08)">
+          <div class="flex items-center justify-between gap-2">
+            <span class="text-xs font-bold text-purple-800 dark:text-purple-200">🎙 Attached Voice Note</span>
+            <button id="editItemDeleteVoiceNoteBtn" type="button" class="text-[11px] font-bold px-2.5 py-1 rounded-lg bg-rose-50 dark:bg-rose-950/50 text-rose-700 dark:text-rose-300 border border-rose-200 dark:border-rose-800">Delete Audio</button>
+          </div>
+          <audio id="editItemVoiceNoteAudio" controls preload="none" class="w-full h-9"></audio>
+        </div>
         <label class="flex items-center gap-2.5 p-2.5 rounded-xl bg-amber-50/70 dark:bg-amber-950/30 border border-amber-200/70 dark:border-amber-800/50 cursor-pointer">
           <input id="editItemKnownCheck" type="checkbox" class="w-4 h-4 accent-amber-500" />
           <span class="text-xs font-bold text-amber-900 dark:text-amber-200 flex-1">⭐ Known Item — prioritize offline</span>
@@ -1933,6 +1944,8 @@ body{padding-bottom:calc(74px + env(safe-area-inset-bottom))}
             <button id="tpToggleFlashBtn" type="button" class="tp-toggle-chip" data-on="true">⚡ Flash: ON</button>
             <button id="tpToggleFocusBlurBtn" type="button" class="tp-toggle-chip" data-on="false">🎯 Focus / Blur BG</button>
             <button id="tpFlipCamRowBtn" type="button" class="tp-toggle-chip" data-on="false">🔄 Flip: Back</button>
+            <button id="tpVoiceNoteBtn" type="button" class="tp-toggle-chip" data-on="false" style="border-color:#a855f7;color:#f3e8ff">🎙 Note</button>
+            <button id="tpNoteModeBtn" type="button" class="tp-toggle-chip" data-on="true">Note: Text + Audio</button>
           </div>
         </div>
 
@@ -4091,6 +4104,9 @@ body{padding-bottom:calc(74px + env(safe-area-inset-bottom))}
                     ${item.aiDescription ? `<span class="ps-ai-desc">AI: ${esc(item.aiDescription)}</span>` : ''}
                   </div>`
                 : ''}
+              ${item.voiceNoteAudio && item.voiceNoteAudio.dataUrl
+                ? `<div class="ps-vn-player"><button type="button" class="ps-vn-play-btn" data-vn-item-id="${esc(item.id)}" aria-label="Play voice note">▶ Play Voice Note${item.voiceNoteAudio.durationSec ? ` (${item.voiceNoteAudio.durationSec}s)` : ''}</button><audio controls preload="none" src="${esc(item.voiceNoteAudio.dataUrl)}" class="hidden ps-vn-audio" data-vn-audio-id="${esc(item.id)}"></audio></div>`
+                : ''}
               ${showBoxBadge && box ? `<div class="mt-1"><button type="button" class="jump-box-btn inline-flex items-center gap-1 text-[11px] font-semibold px-2 py-0.5 rounded-md bg-brand-50 text-brand-700 dark:bg-brand-500/15 dark:text-brand-300 hover:underline" data-jump-box="${esc(box.id)}">${esc(box.type || 'Box')}: ${esc(box.name)}${formatBoxLocation(box) ? ' · ' + esc(formatBoxLocation(box)) : ''}</button></div>` : ''}
             </div>
             <button type="button" class="edit-item-btn tap-target flex items-center justify-center rounded-lg text-slate-400 hover:text-slate-700 dark:hover:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 shrink-0" data-item-id="${esc(item.id)}" aria-label="Edit ${esc(item.name)}">
@@ -4106,6 +4122,22 @@ body{padding-bottom:calc(74px + env(safe-area-inset-bottom))}
         });
         container.querySelectorAll('.item-toggle-cb').forEach(cb => {
           cb.addEventListener('change', () => toggleItemPacked(cb.dataset.itemId, cb.checked));
+        });
+        container.querySelectorAll('.ps-vn-play-btn').forEach(btn => {
+          btn.addEventListener('click', (e) => {
+            e.stopPropagation();
+            const id = btn.dataset.vnItemId;
+            const audioEl = container.querySelector(`.ps-vn-audio[data-vn-audio-id="${id}"]`);
+            if (!audioEl) return;
+            audioEl.classList.remove('hidden');
+            if (audioEl.paused) {
+              audioEl.play().catch(() => {});
+              btn.textContent = '⏸ Pause Voice Note';
+            } else {
+              audioEl.pause();
+              btn.textContent = '▶ Play Voice Note';
+            }
+          });
         });
         container.querySelectorAll('.edit-item-btn').forEach(btn => {
           btn.addEventListener('click', () => openItemModal(btn.dataset.itemId));
@@ -5154,6 +5186,17 @@ body{padding-bottom:calc(74px + env(safe-area-inset-bottom))}
         document.getElementById('editItemValue').value = (item.value !== undefined && item.value !== null && item.value !== '') ? item.value : '';
         document.getElementById('editItemLastUsed').value = item.lastUsed || '';
         document.getElementById('editItemNotes').value = item.notes || '';
+        const vnWrap = document.getElementById('editItemVoiceNoteWrap');
+        const vnAud = document.getElementById('editItemVoiceNoteAudio');
+        if (vnWrap && vnAud) {
+          if (item.voiceNoteAudio && item.voiceNoteAudio.dataUrl) {
+            vnAud.src = item.voiceNoteAudio.dataUrl;
+            vnWrap.classList.remove('hidden');
+          } else {
+            vnAud.removeAttribute('src');
+            vnWrap.classList.add('hidden');
+          }
+        }
         const kEl = document.getElementById('editItemKnownCheck'); if (kEl) kEl.checked = Boolean(item.knownItem);
         document.getElementById('listingOutputWrap').classList.add('hidden');
         document.getElementById('listingOutputText').value = '';
@@ -8420,6 +8463,202 @@ body{padding-bottom:calc(74px + env(safe-area-inset-bottom))}
         return { status, value, note: uniqueNotes.join(', ') };
       }
 
+
+      // PackSnap v16.5: Tripod Mode Voice Notes (Text + Raw Audio, iPhone audio/mp4 & Android audio/webm)
+      const TP_NOTE_MODES = ['both', 'text', 'audio'];
+      const TP_NOTE_MODE_LABELS = {
+        both: 'Note: Text + Audio',
+        text: 'Note: Text only',
+        audio: 'Note: Audio only'
+      };
+      let tpNoteMode = 'both'; // 'both' | 'text' | 'audio'
+      let tpAwaitingVoiceNote = false;
+      let tpNoteRecorder = null;
+      let tpNoteRecStream = null;
+      let tpNoteRecChunks = [];
+      let tpNoteRecStartMs = 0;
+
+      function updateTpNoteModeBtn() {
+        const btn = document.getElementById('tpNoteModeBtn');
+        if (!btn) return;
+        btn.textContent = TP_NOTE_MODE_LABELS[tpNoteMode] || 'Note: Text + Audio';
+        btn.dataset.on = tpNoteMode === 'text' ? 'false' : 'true';
+      }
+
+      function updateTpVoiceNoteBtnUI(recording) {
+        const btn = document.getElementById('tpVoiceNoteBtn');
+        if (!btn) return;
+        btn.dataset.on = recording ? 'true' : 'false';
+        btn.textContent = recording ? '⏹ Stop Note' : '🎙 Note';
+        btn.style.background = recording ? '#9333ea' : '';
+        btn.style.color = recording ? '#ffffff' : '#f3e8ff';
+      }
+
+      function stopTpVoiceNoteStreams() {
+        if (tpNoteRecStream) {
+          try { tpNoteRecStream.getTracks().forEach(t => t.stop()); } catch (e) {}
+          tpNoteRecStream = null;
+        }
+      }
+
+      async function attachTextNoteToLastItem(noteText) {
+        const clean = (noteText || '').trim();
+        if (!clean) return false;
+        if (!tpLastAction || (tpLastAction.type !== 'item' && tpLastAction.type !== 'inbox')) {
+          showTpBannerStyled('NO RECENT ITEM — SNAP ONE FIRST', 'info');
+          tpSpeak('Snap an item first, then add a note.');
+          return false;
+        }
+        if (tpLastAction.type === 'item') {
+          const item = data.items.find(it => it.id === tpLastAction.id);
+          if (!item) return false;
+          const base = (item.notes && item.notes !== 'Captured in Tripod Mode') ? item.notes.trim() : '';
+          item.notes = base ? `${base}, ${clean}` : clean;
+          await persistData();
+          if (typeof renderBoxes === 'function') renderBoxes();
+          if (typeof renderStats === 'function') renderStats();
+          playTpChime();
+          addTpLog(`Note on ${item.name} → ${clean}`);
+          showTpBannerStyled(`NOTE ADDED: ${item.name} — ${clean.slice(0, 36)}`, '');
+          tpSpeak(`Added note to ${item.name}: ${clean}.`);
+          return true;
+        }
+        const sn = data.unsortedInbox.find(x => x.id === tpLastAction.id);
+        if (sn) {
+          sn.note = sn.note && sn.note !== 'Tripod Quick Snap' ? `${sn.note}, ${clean}` : clean;
+          await persistData();
+          if (typeof renderInboxBanner === 'function') renderInboxBanner();
+          playTpChime();
+          addTpLog(`Note on Inbox snap → ${clean}`);
+          showTpBannerStyled(`NOTE ADDED: ${clean.slice(0, 40)}`, '');
+          tpSpeak(`Added note to last snap: ${clean}.`);
+          return true;
+        }
+        return false;
+      }
+
+      async function attachAudioNoteToLastItem(audioObj) {
+        if (!audioObj || !audioObj.dataUrl) return false;
+        if (!tpLastAction || (tpLastAction.type !== 'item' && tpLastAction.type !== 'inbox')) {
+          showTpBannerStyled('NO RECENT ITEM FOR AUDIO', 'info');
+          return false;
+        }
+        if (tpLastAction.type === 'item') {
+          const item = data.items.find(it => it.id === tpLastAction.id);
+          if (!item) return false;
+          item.voiceNoteAudio = audioObj;
+          await persistData();
+          if (typeof renderBoxes === 'function') renderBoxes();
+          playTpChime();
+          addTpLog(`Audio note saved on ${item.name} (${audioObj.durationSec || 1}s)`);
+          showTpBannerStyled(`AUDIO NOTE SAVED: ${item.name}`, '');
+          tpSpeak(`Saved voice note audio on ${item.name}.`);
+          return true;
+        }
+        const sn = data.unsortedInbox.find(x => x.id === tpLastAction.id);
+        if (sn) {
+          sn.voiceNoteAudio = audioObj;
+          await persistData();
+          if (typeof renderInboxBanner === 'function') renderInboxBanner();
+          playTpChime();
+          addTpLog(`Audio note saved on Inbox snap (${audioObj.durationSec || 1}s)`);
+          showTpBannerStyled('AUDIO NOTE SAVED', '');
+          tpSpeak('Saved voice note audio on last snap.');
+          return true;
+        }
+        return false;
+      }
+
+      async function startTpVoiceNoteAudioRecording() {
+        if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia || typeof MediaRecorder === 'undefined') {
+          const fb = document.getElementById('tpFeedbackLine');
+          if (fb) fb.textContent = 'Audio recording unavailable here — speak your note for text capture.';
+          return false;
+        }
+        try {
+          tpNoteRecStream = await navigator.mediaDevices.getUserMedia({ audio: true });
+          const mimeCandidates = ['audio/mp4', 'audio/webm;codecs=opus', 'audio/webm', 'audio/ogg'];
+          let chosenMime = '';
+          if (typeof MediaRecorder.isTypeSupported === 'function') {
+            for (const m of mimeCandidates) {
+              if (MediaRecorder.isTypeSupported(m)) { chosenMime = m; break; }
+            }
+          }
+          tpNoteRecChunks = [];
+          tpNoteRecorder = chosenMime ? new MediaRecorder(tpNoteRecStream, { mimeType: chosenMime }) : new MediaRecorder(tpNoteRecStream);
+          const actualMime = tpNoteRecorder.mimeType || chosenMime || 'audio/mp4';
+          tpNoteRecStartMs = Date.now();
+          tpNoteRecorder.ondataavailable = (ev) => {
+            if (ev.data && ev.data.size > 0) tpNoteRecChunks.push(ev.data);
+          };
+          tpNoteRecorder.onstop = () => {
+            const durationSec = Math.max(1, Math.round((Date.now() - tpNoteRecStartMs) / 1000));
+            const chunks = tpNoteRecChunks.slice();
+            tpNoteRecChunks = [];
+            stopTpVoiceNoteStreams();
+            tpNoteRecorder = null;
+            if (!chunks.length) return;
+            const blob = new Blob(chunks, { type: actualMime });
+            const reader = new FileReader();
+            reader.onloadend = async () => {
+              if (typeof reader.result === 'string') {
+                await attachAudioNoteToLastItem({
+                  dataUrl: reader.result,
+                  mime: actualMime,
+                  durationSec,
+                  createdAt: new Date().toISOString()
+                });
+              }
+            };
+            reader.readAsDataURL(blob);
+          };
+          tpNoteRecorder.start();
+          return true;
+        } catch (err) {
+          stopTpVoiceNoteStreams();
+          tpNoteRecorder = null;
+          const fb = document.getElementById('tpFeedbackLine');
+          if (fb) fb.textContent = 'Mic busy for raw audio — speak your note for text capture.';
+          return false;
+        }
+      }
+
+      function stopTpVoiceNoteWindow(saveAudio) {
+        tpAwaitingVoiceNote = false;
+        updateTpVoiceNoteBtnUI(false);
+        if (tpNoteRecorder && tpNoteRecorder.state !== 'inactive') {
+          if (!saveAudio) {
+            tpNoteRecorder.onstop = () => { stopTpVoiceNoteStreams(); tpNoteRecorder = null; };
+          }
+          try { tpNoteRecorder.stop(); } catch (e) { stopTpVoiceNoteStreams(); tpNoteRecorder = null; }
+        } else {
+          stopTpVoiceNoteStreams();
+        }
+      }
+
+      async function startTpVoiceNoteWindow() {
+        if (!tpLastAction || (tpLastAction.type !== 'item' && tpLastAction.type !== 'inbox')) {
+          showTpBannerStyled('NO RECENT ITEM — SNAP ONE FIRST', 'info');
+          tpSpeak('Snap an item first, then tap Note.');
+          return;
+        }
+        if (tpAwaitingVoiceNote) {
+          stopTpVoiceNoteWindow(true);
+          return;
+        }
+        tpAwaitingVoiceNote = true;
+        updateTpVoiceNoteBtnUI(true);
+        playTpChime();
+        showTpBannerStyled('LISTENING FOR NOTE… speak now', 'info');
+        const fb = document.getElementById('tpFeedbackLine');
+        if (fb) fb.textContent = tpNoteMode === 'audio'
+          ? 'Recording raw audio note (works offline) — tap ⏹ Stop Note when done.'
+          : 'Listening for your note — speak now, or tap ⏹ Stop Note to save audio.';
+        if (tpNoteMode === 'both' || tpNoteMode === 'audio') {
+          await startTpVoiceNoteAudioRecording();
+        }
+      }
+
       async function applyTagToLastItem(tagText) {
         if (!tpLastAction || (tpLastAction.type !== 'item' && tpLastAction.type !== 'inbox')) {
           tpSpeak('No recent item to tag yet. Snap an item first.');
@@ -8702,6 +8941,35 @@ body{padding-bottom:calc(74px + env(safe-area-inset-bottom))}
               return;
             }
           }
+        }
+
+        // 1b. If awaiting a voice note window, attach spoken text directly to the last item (unless audio-only mode)
+        if (tpAwaitingVoiceNote) {
+          hideMissingBoxPrompt();
+          if (/^(?:cancel|stop note|done|never mind|nevermind)$/.test(lower)) {
+            stopTpVoiceNoteWindow(true);
+            return;
+          }
+          if (tpNoteMode !== 'audio') {
+            attachTextNoteToLastItem(raw);
+          }
+          stopTpVoiceNoteWindow(tpNoteMode !== 'text');
+          return;
+        }
+
+        // 1c. Bare item note trigger: "note", "add note", "add a note", "voice note"
+        if (/^(?:note|add note|add a note|voice note|record note|record a note)$/.test(lower)) {
+          hideMissingBoxPrompt();
+          startTpVoiceNoteWindow();
+          return;
+        }
+
+        // 1d. Inline item note trigger: "add note <text>", "note <text>", "voice note <text>"
+        const itemNoteMatch = raw.match(/^(?:add a note|add note|voice note|note)\s*[,:-]?\s+(.+?)[.!?]*$/i);
+        if (itemNoteMatch && itemNoteMatch[1].trim()) {
+          hideMissingBoxPrompt();
+          attachTextNoteToLastItem(itemNoteMatch[1].trim());
+          return;
         }
 
         // 2. Switch active box ("box one", "switch to box 2", "go to kitchen")
@@ -9099,6 +9367,44 @@ body{padding-bottom:calc(74px + env(safe-area-inset-bottom))}
       // Wire Tripod & Dictate listeners
       document.getElementById('homeTripodModeBtn').addEventListener('click', openTripodModal);
       document.getElementById('closeTripodModalBtn').addEventListener('click', closeTripodModal);
+
+      // PackSnap v16.5: Wire Tripod Mode 🎙 Note & Note Mode buttons + Edit Item Delete Audio button
+      (function wireV165VoiceNoteUI() {
+        const vnBtn = document.getElementById('tpVoiceNoteBtn');
+        if (vnBtn) {
+          vnBtn.addEventListener('click', () => {
+            if (typeof startTpVoiceNoteWindow === 'function') startTpVoiceNoteWindow();
+          });
+        }
+        const nmBtn = document.getElementById('tpNoteModeBtn');
+        if (nmBtn) {
+          nmBtn.addEventListener('click', () => {
+            if (typeof TP_NOTE_MODES === 'undefined') return;
+            const idx = TP_NOTE_MODES.indexOf(tpNoteMode);
+            tpNoteMode = TP_NOTE_MODES[(idx + 1) % TP_NOTE_MODES.length];
+            updateTpNoteModeBtn();
+            const fb = document.getElementById('tpFeedbackLine');
+            if (fb) fb.textContent = `Voice note mode: ${TP_NOTE_MODE_LABELS[tpNoteMode].replace('Note: ', '')}.`;
+          });
+        }
+        const delVnBtn = document.getElementById('editItemDeleteVoiceNoteBtn');
+        if (delVnBtn) {
+          delVnBtn.addEventListener('click', async () => {
+            if (!ui.editingItemId) return;
+            const item = data.items.find(it => it.id === ui.editingItemId);
+            if (!item) return;
+            delete item.voiceNoteAudio;
+            const vnWrap = document.getElementById('editItemVoiceNoteWrap');
+            const vnAud = document.getElementById('editItemVoiceNoteAudio');
+            if (vnAud) vnAud.removeAttribute('src');
+            if (vnWrap) vnWrap.classList.add('hidden');
+            await persistData();
+            if (typeof renderBoxes === 'function') renderBoxes();
+            showToast('Voice note audio deleted.', 'info');
+          });
+        }
+      })();
+
       document.getElementById('tpStartStopBtn').addEventListener('click', () => {
         if (tpRunning) stopTripodMode();
         else startTripodMode();
@@ -9269,7 +9575,7 @@ body{padding-bottom:calc(74px + env(safe-area-inset-bottom))}
         <div>
           <div class="flex items-center gap-2">
             <h2 class="text-base font-extrabold text-slate-900 dark:text-white">PackSnap Quick Guide</h2>
-            <span class="text-[10px] font-bold px-1.5 py-0.5 rounded bg-brand-50 dark:bg-indigo-500/20 text-brand-700 dark:text-indigo-200">v16.4 iPhone</span>
+            <span class="text-[10px] font-bold px-1.5 py-0.5 rounded bg-brand-50 dark:bg-indigo-500/20 text-brand-700 dark:text-indigo-200">v16.5 iPhone</span>
           </div>
           <p class="text-[11px] text-slate-500 dark:text-slate-400">100% offline plain-English instructions &amp; cheat sheet</p>
         </div>
@@ -9277,13 +9583,13 @@ body{padding-bottom:calc(74px + env(safe-area-inset-bottom))}
       </div>
       <div class="p-4 overflow-y-auto space-y-2.5">
         <div class="p-3 rounded-xl bg-indigo-50 dark:bg-indigo-950/50 border border-indigo-200 dark:border-indigo-800/70 text-xs text-indigo-900 dark:text-indigo-100">
-          <strong>Your Build: v16.4 iPhone (Safari)</strong> — Tuned with <code>webkitSpeechRecognition</code>, a large <strong>Tap to Speak / Resume</strong> bar if Safari pauses listening, <code>audio/mp4</code> voice memos, inline camera safety (<code>playsinline muted</code>), and iOS notch/home-bar safe-area padding.
+          <strong>Your Build: v16.5 iPhone (Safari)</strong> — Tuned with <code>webkitSpeechRecognition</code>, a large <strong>Tap to Speak / Resume</strong> bar if Safari pauses listening, <code>audio/mp4</code> voice memos, inline camera safety (<code>playsinline muted</code>), and iOS notch/home-bar safe-area padding.
         </div>
 
         <details data-help-sec="home">
           <summary>Home Screen Map</summary>
           <div class="ps-help-body space-y-1.5">
-            <p>• Use the 4-tab bottom bar (<strong>Boxes</strong>, <strong>Capture</strong>, <strong>Notes</strong>, <strong>Tools</strong>). Check the top badge (<strong>v16.4 iPhone</strong>) and the save pill: <strong>Saving…</strong> / <strong>Saved on device</strong>.</p>
+            <p>• Use the 4-tab bottom bar (<strong>Boxes</strong>, <strong>Capture</strong>, <strong>Notes</strong>, <strong>Tools</strong>). Check the top badge (<strong>v16.5 iPhone</strong>) and the save pill: <strong>Saving…</strong> / <strong>Saved on device</strong>.</p>
             <p>• Use <strong>Quick Snap</strong> for instant camera capture, <strong>Tripod Mode</strong> for hands-free voice packing, <strong>Scan Items</strong> for multi-photo/video scanning, and <strong>New Box</strong> to create storage bins.</p>
             <p>• Tap <strong>Backup</strong> in the top header anytime to download a JSON backup file.</p>
           </div>
@@ -10173,7 +10479,7 @@ body{padding-bottom:calc(74px + env(safe-area-inset-bottom))}
   </div>
 
 <script>
-      // PackSnap v16.4: Ensure Capture tab Offline Match & Teach Item buttons are always wired after DOM elements exist
+      // PackSnap v16.5: Ensure Capture tab Offline Match & Teach Item buttons are always wired after DOM elements exist
       (function wireLateV16Buttons() {
         const idBtn = document.getElementById('v162IdentifyBtn');
         if (idBtn && !idBtn.dataset.v164Wired) {
