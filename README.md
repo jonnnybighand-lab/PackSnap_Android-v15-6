@@ -1,6 +1,6 @@
-# PackSnap v16.8 (4-Tab Edition) — User Manual & Quick-Reference Cheat Sheet
+# PackSnap v16.9 (4-Tab Edition) — User Manual & Quick-Reference Cheat Sheet
 
-PackSnap v16.8 is a clean, thumb-friendly **4-tab redesign** of your private, single-file storage inventory, declutter organizer, and notebook app (`index.html`). All of your boxes, items, photos, Snap Notes, and voice memos save directly on your device using the **exact same database and JSON backup format as v14.6**, so you can try v16.8 alongside your working v14.6 fallback anytime.
+PackSnap v16.9 is a clean, thumb-friendly **4-tab redesign** of your private, single-file storage inventory, declutter organizer, and notebook app (`index.html`). All of your boxes, items, photos, Snap Notes, and voice memos save directly on your device using the **exact same database and JSON backup format as v14.6**, so you can try v16.9 alongside your working v14.6 fallback anytime.
 
 ---
 
@@ -19,9 +19,9 @@ PackSnap v16.8 is a clean, thumb-friendly **4-tab redesign** of your private, si
 
 ## 2. Android vs. iPhone Build Summary
 
-| Feature | **`v16.8 Android`** (`packsnap-android-v16.8-4tab.zip`) | **`v16.8 iPhone`** (`packsnap-iphone-v16.8-4tab.zip`) |
+| Feature | **`v16.9 Android`** (`packsnap-android-v16.9-4tab.zip`) | **`v16.9 iPhone`** (`packsnap-iphone-v16.9-4tab.zip`) |
 | --- | --- | --- |
-| **Header badge** | `v16.8 Android` | `v16.8 iPhone` |
+| **Header badge** | `v16.9 Android` | `v16.9 iPhone` |
 | **Best browser** | Android Chrome (great for a dedicated tripod phone) | iPhone Safari |
 | **Tripod Mode mic** | Continuous auto-restart after pauses & transient errors | `webkitSpeechRecognition` with one gentle auto-restart + big **Tap to Speak / Resume** bar |
 | **Screen awake** | Screen Wake Lock enabled automatically while Tripod Mode is open | Wake Lock where supported + `playsinline muted` inline camera previews |
@@ -57,7 +57,7 @@ Tap **`🔊 Test Voice`** inside Tripod Mode first to confirm your phone speaker
 
 ---
 
-## 5. Auto-Save, Backups & Switching Between v14.6 ↔ v16.8 / Android ↔ iPhone
+## 5. Auto-Save, Backups & Switching Between v14.6 ↔ v16.9 / Android ↔ iPhone
 
 - **Same format as v14.6:** IndexedDB (`packsnap_db`), `localStorage` fallback, `notebookPages`, and JSON Backup / Safe Merge are **100% identical**.
 - **Moving or merging data:** Open **Tools → Backup (JSON)** on one phone/site, open that `.json` file on the other, and tap **Tools → Import / Merge Backup (JSON)** → **Merge with Current Data (Recommended)**.
@@ -67,9 +67,9 @@ Tap **`🔊 Test Voice`** inside Tripod Mode first to confirm your phone speaker
 
 ## 6. Uploading to GitHub / Cloudflare Pages
 
-1. Unzip **`packsnap-android-v16.8-4tab.zip`** or **`packsnap-iphone-v16.8-4tab.zip`**.
+1. Unzip **`packsnap-android-v16.9-4tab.zip`** or **`packsnap-iphone-v16.9-4tab.zip`**.
 2. Upload lowercase **`index.html`** and **`README.md`** right at the root of your repo (no subfolders).
-3. Wait **~30 seconds** for Cloudflare Pages to deploy, then refresh your phone and confirm **`v16.8 Android`** or **`v16.8 iPhone`** in the top bar.
+3. Wait **~30 seconds** for Cloudflare Pages to deploy, then refresh your phone and confirm **`v16.9 Android`** or **`v16.9 iPhone`** in the top bar.
 4. Keep **one consistent URL per phone** so saved data stays in one place.
 
 ---
@@ -84,7 +84,7 @@ Try matching items **100% offline on your phone** with zero internet, zero API k
 - **`⭐ Known Item` priority:** Open any saved item's Edit screen and check **`⭐ Known Item`** to give tricky repeat parts/tools a boost in offline matches.
 - **Best-results tip:** A **plain background** and **similar camera angle** give the highest offline match score!
 
-> This is a **separate trial build** (`v16.8`). Your **v14.6** and **v15.6** zip files remain completely untouched and share the exact same **JSON Backup / Safe Merge** format.
+> This is a **separate trial build** (`v16.9`). Your **v14.6** and **v15.6** zip files remain completely untouched and share the exact same **JSON Backup / Safe Merge** format.
 
 ---
 
@@ -103,7 +103,7 @@ Try matching items **100% offline on your phone** with zero internet, zero API k
 
 ---
 
-## Easy 2-Step `Teach Item` Wizard (v16.8)
+## Easy 2-Step `Teach Item` Wizard (v16.9)
 
 On the **`Capture`** tab, tap **`🎯 Teach Item`** (right next to **`🔍 Identify Offline`**):
 1. **Take 1 to 5 photos** (only 1 photo required!) and tap **`Next → Name It`**.
@@ -112,7 +112,7 @@ On the **`Capture`** tab, tap **`🎯 Teach Item`** (right next to **`🔍 Ident
 
 ---
 
-## What's New in PackSnap v16.8
+## What's New in PackSnap v16.9
 - **New `"shoot"` Voice Triggers:** Say **`"shoot"`**, **`"shot"`**, **`"click"`**, or **`"pic"`** (e.g., *"shoot"*, *"shoot wrench"*, *"shoot wrench to box 2, used, sell"*) right inside Tripod Mode.
 - **`🎯 Focus / Blur BG` Toggle (100% Offline):** Tap **`🎯 Focus / Blur BG`** inside Tripod Mode to show a dashed center target ring—captured photos keep the center object sharp while softly blurring messy shop/barn backgrounds!
 - **Always-On Shutter Flash (`⚡ Flash: ON`):** Bright full-screen white shutter flash + chime fires on every **Tripod Mode**, **Quick Snap**, **Teach Item**, and **Identify Offline** capture (Android Chrome also pulses the real back LED torch for ~220ms when supported; iPhone Safari restricts web apps from firing the real back LED flash, so iPhone uses the screen shutter flash + chime).
@@ -120,36 +120,50 @@ On the **`Capture`** tab, tap **`🎯 Teach Item`** (right next to **`🔍 Ident
 
 - **Flip Camera (`🔄 Flip: Back` / `Flip: Front`)** — Clear one-tap button in **Tripod Mode** and the **Live Camera** preview showing which lens is active, safely stopping the previous stream before switching, and gracefully falling back on single-camera devices. (In **Teach Item** and **Identify Offline**, your phone's native camera app opens with its built-in flip button.)
 
-### Fixed in v16.8 (Caught by Headless Mobile Browser E2E Testing)
+### Fixed in v16.9 (Caught by Headless Mobile Browser E2E Testing)
 - **Tripod Mode `🔄 Flip: Back` / `Flip: Front` button layout fixed** — Now pinned cleanly in the **top-right corner** of the camera preview (never overlapping `Mic Off` / `Listening`!) AND mirrored as a quick-tap pill in the controls row right below `Snap Now`.
 - **Big `Start Tripod Mode` button height fixed** — Matches `Snap Now` height cleanly on phones.
 - **Capture tab `Tripod Mode` & `Identify Offline` icons visible** — Added explicit teal/violet background colors so they never blend into white cards.
 - **`🎯 Focus / Blur BG` toggle wired up** — Tapping it turns the dashed center target ring ON/OFF and enables on-device background blur on capture.
 - **`Identify Offline` & `Teach Item` buttons wired reliably** — Fixed script-load ordering so both buttons open their modals immediately on first tap.
 
-### New in v16.8 — Tripod Mode Voice Notes (Text + Raw Audio)
+### New in v16.9 — Tripod Mode Voice Notes (Text + Raw Audio)
 - **Add a note right after shooting:** Say **`"add note check the handle crack"`**, **`"note missing a screw"`**, or **`"voice note ..."`** to attach text directly to the item you just shot (kept safely separate from AI Auto-Label!).
 - **Bare trigger & button:** Say just **`"note"`** / **`"add note"`** OR tap the **`🎙 Note`** button in Tripod Mode to start a dedicated note window.
 - **Save as Text + Audio, Text only, or Audio only:** Tap **`Note: Text + Audio`** to cycle modes. Raw audio uses **`audio/mp4`** on iPhone and **`audio/webm`** on Android, plays right from the item card (**`▶ Play Voice Note`**), and works **100% offline** (speech-to-text may need signal on some phones).
 - **Note vs. Snap Notes:** Saying **`"add to my notes ..."`** still saves to **Snap Notes**; saying **`"note ..."`** / **`"add note ..."`** attaches to the item you just shot.
 
 ### iPhone GitHub Pages Update Tip
-After uploading `index.html`, `sw.js`, and `README.md` to GitHub, wait ~1 minute, then **close PackSnap completely and hard-refresh** (Safari reload button) so the new **`v16.8`** service worker clears the old cached version.
+After uploading `index.html`, `sw.js`, and `README.md` to GitHub, wait ~1 minute, then **close PackSnap completely and hard-refresh** (Safari reload button) so the new **`v16.9`** service worker clears the old cached version.
 
-### Fixed in v16.8 — Unsorted Inbox Details, Notes, Voice Playback & Bulk Sort
+### Fixed in v16.9 — Unsorted Inbox Details, Notes, Voice Playback & Bulk Sort
 - **Fixed overlapping checkbox & invisible delete button** on Unsorted Inbox cards (both now pinned cleanly to the top corners of each photo).
 - **Tap any thumbnail or `Details / Note` button** to open the full **Unsorted Snap Details** sheet with the photo, editable note (separate from AI description), **`▶ Play Voice Note`** audio player, **`🎙 Record / Dictate Note`** button, **Match Offline**, **Box picker + Save to Box**, **Scan & Assign (AI)**, and **Delete**.
 - **Working Bulk Select & Sort:** **`Select All` / `Clear`**, **`Scan Selected (N)`**, **`Delete (N)`**, and **`Move Selected to Box`** (carries over both notes AND raw audio voice notes!).
-- **iPhone GitHub Pages cache bumped** to **`packsnap-v16.8-offline`**.
+- **iPhone GitHub Pages cache bumped** to **`packsnap-v16.9-offline`**.
 
-### New in v16.8 — Gemini `Transcribe Audio` & One-Tap `Share / Export`
+### New in v16.9 — Gemini `Transcribe Audio` & One-Tap `Share / Export`
 - **`Transcribe Audio` button:** Added inside **Unsorted Snap Details**, **Edit Item**, and every **Snap Notes** voice memo. Uses your own Gemini API key (`Tools → AI / Cloud Settings`) to transcribe recorded audio (`audio/mp4` / `audio/webm`) into text—keeping **`aiDescription`** separate and keeping the original raw audio playable!
 - **One-Tap `Share / Export`:** In **Snap Notes**, use **`Share`**, **`Copy`**, **`Save .txt`**, **`Save Doc (.html)`**, **`Export All`**, and **`Download Audio`** to move notes/sketches cleanly to Apple Notes, Samsung Notes, Google Keep, Google Docs, or Files.
 - **Clearer `Tools → AI / Cloud Settings` card:** Shows *"Gemini API Key & Transcribe"* right on the button so you never have to hunt for your key.
-- **GitHub Pages Cache Bump:** `sw.js` bumped to **`packsnap-v16.8-offline`**. After uploading all 3 files to GitHub, wait ~1 minute, close PackSnap completely, and hard-refresh in Safari.
+- **GitHub Pages Cache Bump:** `sw.js` bumped to **`packsnap-v16.9-offline`**. After uploading all 3 files to GitHub, wait ~1 minute, close PackSnap completely, and hard-refresh in Safari.
 
-### New in v16.8 — Snap Notes Templates & Live Checklists
+### New in v16.9 — Snap Notes Templates & Live Checklists
 - **`Templates` button in Snap Notes:** Tap once to use **Checklist**, **Box Packing List**, **Farm / Shop To-Do**, or **Quick Brainstorm**.
 - **Live tappable checkboxes:** Any checklist note renders interactive checkboxes (`- [ ]` / `- [x]`) right on the page plus an **`+ Add`** checklist box, saved automatically to IndexedDB and preserved in **Share / Copy / Save .txt / Save Doc (.html)** and **JSON Backup**.
 - **Create, save & upload your own:** Create templates right inside the modal, tap **`Save as Template`** on any Snap Note, delete custom templates anytime, or **upload `.txt` / `.md` / `.json`** template files from your phone.
-- **GitHub Pages Cache Bump:** `sw.js` bumped to **`packsnap-v16.8-offline`**. After uploading all 3 files to GitHub, wait ~1 minute, close PackSnap completely, and hard-refresh in Safari.
+- **GitHub Pages Cache Bump:** `sw.js` bumped to **`packsnap-v16.9-offline`**. After uploading all 3 files to GitHub, wait ~1 minute, close PackSnap completely, and hard-refresh in Safari.
+
+### New in v16.9 — Edit & Delete Checklist Items + Edit Custom Templates
+- **Checklist rows:** Every checklist item now has **`Edit`** (inline edit with **Save** / Enter & **Cancel** / Escape, keeping its checked state!) and **`×`** (delete item immediately and update the `done/total` counter).
+- **Custom templates:** Tap **`Edit`** next to **`Delete`** on any custom template inside **`Snap Notes → Templates`** to update its title, type, or items in place. Built-in starter templates stay protected.
+- **GitHub Pages Cache Bump:** `sw.js` bumped to **`packsnap-v16.9-offline`**. After uploading all 3 files to GitHub, wait ~1 minute, close PackSnap completely, and hard-refresh in Safari.
+
+### New in v16.9 — Clear Test Data / Start Fresh (Independent Section Resets)
+Open **Tools → Clear Test Data / Start Fresh** to wipe out test data one section at a time (each button asks for confirmation first and shows exact counts):
+- **Clear All Snap Notes** (also available via **Clear All** inside Snap Notes) — keeps boxes, items, inbox, templates & API key.
+- **Clear All Unsorted Inbox Snaps** (also available via **Clear Inbox** inside Unsorted Inbox).
+- **Clear All Boxes & Items** — keeps Snap Notes, custom templates & API key.
+- **Clear Trained Offline Items** — clears only offline visual recognition training samples.
+- **Clear Custom Note Templates** — deletes only your custom templates (keeps the 4 built-in starters).
+- **Reset Everything (Start Fresh)** — clears all test data across sections **while keeping your saved Gemini API key**.

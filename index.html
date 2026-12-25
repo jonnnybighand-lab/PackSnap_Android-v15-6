@@ -1,10 +1,10 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <!-- PackSnap v16.8 iPhone -->
+  <!-- PackSnap v16.9 iPhone -->
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
-  <title>PackSnap — Storage Inventory &amp; Declutter Organizer (v16.8 iPhone)</title>
+  <title>PackSnap — Storage Inventory &amp; Declutter Organizer (v16.9 iPhone)</title>
   <meta name="theme-color" content="#4f46e5" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="mobile-web-app-capable" content="yes" />
@@ -794,7 +794,7 @@ body{padding-bottom:calc(74px + env(safe-area-inset-bottom))}
 #psTeachWizModal{z-index:116 !important}
 
 
-/* PackSnap v16.8 Focus / Blur BG Center Target Ring */
+/* PackSnap v16.9 Focus / Blur BG Center Target Ring */
 #tpFocusRing{
   position:absolute;left:50%;top:50%;width:52%;height:66%;
   transform:translate(-50%,-50%);border-radius:9999px;
@@ -833,7 +833,7 @@ body{padding-bottom:calc(74px + env(safe-area-inset-bottom))}
           </svg>
         </div>
         <div class="leading-tight">
-          <div class="flex items-center gap-1.5"><span class="font-bold text-base tracking-tight">PackSnap</span><span class="text-[10px] font-bold px-1.5 py-0.5 rounded-full bg-indigo-50 text-indigo-700 dark:bg-indigo-500/20 dark:text-indigo-200 border border-indigo-200/70 dark:border-indigo-500/30">v16.8 iPhone</span></div>
+          <div class="flex items-center gap-1.5"><span class="font-bold text-base tracking-tight">PackSnap</span><span class="text-[10px] font-bold px-1.5 py-0.5 rounded-full bg-indigo-50 text-indigo-700 dark:bg-indigo-500/20 dark:text-indigo-200 border border-indigo-200/70 dark:border-indigo-500/30">v16.9 iPhone</span></div>
           <div class="text-[11px] text-slate-500 dark:text-slate-400 hidden sm:block">Storage Inventory &amp; Declutter</div>
         </div>
       </button>
@@ -1826,14 +1826,14 @@ body{padding-bottom:calc(74px + env(safe-area-inset-bottom))}
   </div>
 
   <!-- MODAL: Unsorted Inbox (Sort Later) -->
-  <div id="inboxModal" class="hidden fixed inset-0 z-50 bg-slate-950/65 backdrop-blur-sm flex items-center justify-center p-4" style="z-index:70">
-    <div class="modal-pop bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl w-full max-w-3xl max-h-[90vh] flex flex-col overflow-hidden shadow-2xl">
+  <div id="inboxModal" class="hidden fixed inset-0 z-50 bg-slate-950/65 backdrop-blur-sm flex items-center justify-center p-4" style="z-index:70;align-items:flex-start;padding:10px 8px;overflow-y:auto">
+    <div class="modal-pop bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl w-full max-w-3xl max-h-[90vh] flex flex-col overflow-hidden shadow-2xl" style="max-height:calc(100dvh - 20px);display:flex;flex-direction:column;overflow:hidden;margin:0 auto">
       <div class="flex items-center justify-between px-5 py-4 border-b border-slate-200 dark:border-slate-800">
         <div>
           <h2 class="font-bold text-base">Unsorted Inbox (<span id="inboxModalCount">0</span>)</h2>
           <p class="text-xs text-slate-500 dark:text-slate-400">Saved offline in IndexedDB. Tap Scan &amp; Assign on any photo, or check multiple to batch-scan.</p>
         </div>
-        <button type="button" data-go-home="1" class="ps-home-btn" title="Back to Home screen" aria-label="Go to Home screen">🏠 Home</button> <button id="closeInboxModalBtn" type="button" class="tap-target flex items-center justify-center rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800" aria-label="Close">
+        <button id="inboxClearAllBtn" type="button" style="height:32px;padding:0 10px;border-radius:10px;border:1px solid #fecaca;background:#fff7f7;color:#991b1b;font-size:11px;font-weight:700;cursor:pointer;white-space:nowrap" title="Erase all unsorted snaps">Clear Inbox</button> <button type="button" data-go-home="1" class="ps-home-btn" title="Back to Home screen" aria-label="Go to Home screen">🏠 Home</button> <button id="closeInboxModalBtn" type="button" class="tap-target flex items-center justify-center rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800" aria-label="Close">
           <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" d="M18 6 6 18M6 6l12 12" /></svg>
         </button>
       </div>
@@ -1854,7 +1854,7 @@ body{padding-bottom:calc(74px + env(safe-area-inset-bottom))}
   </div>
 
 
-  <!-- MODAL: Unsorted Inbox Item Detail Sheet (v16.8) -->
+  <!-- MODAL: Unsorted Inbox Item Detail Sheet (v16.9) -->
   <div id="inboxDetailModal" class="hidden fixed inset-0 bg-slate-950/75 backdrop-blur-sm flex items-center justify-center p-3" style="z-index:85">
     <div style="background:#ffffff;border-radius:20px;width:100%;max-width:440px;max-height:90vh;display:flex;flex-direction:column;overflow:hidden;box-shadow:0 20px 50px rgba(0,0,0,0.45);border:1px solid #e2e8f0" class="dark:bg-slate-900 dark:border-slate-700">
       <div style="display:flex;align-items:center;justify-content:space-between;padding:12px 16px;border-bottom:1px solid #e2e8f0" class="dark:border-slate-800">
@@ -2018,10 +2018,10 @@ body{padding-bottom:calc(74px + env(safe-area-inset-bottom))}
   </div>
 
   <!-- MODAL: Snap Notes (Chronological Notebook / Ledger) -->
-  <div id="snapNotesModal" class="hidden fixed inset-0 z-50 bg-slate-950/70 backdrop-blur-sm flex items-center justify-center p-2 sm:p-4" style="z-index:72">
-    <div class="modal-pop bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl w-full max-w-3xl max-h-[92vh] flex flex-col overflow-hidden shadow-2xl">
+  <div id="snapNotesModal" class="hidden fixed inset-0 z-50 bg-slate-950/70 backdrop-blur-sm flex items-center justify-center p-2 sm:p-4" style="z-index:72;align-items:flex-start;padding:10px 8px;overflow-y:auto">
+    <div class="modal-pop bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl w-full max-w-3xl max-h-[92vh] flex flex-col overflow-hidden shadow-2xl" style="max-height:calc(100dvh - 20px);display:flex;flex-direction:column;overflow:hidden;margin:0 auto">
       <!-- Header -->
-      <div class="flex items-center justify-between gap-2 px-4 sm:px-5 py-3.5 border-b border-slate-200 dark:border-slate-800">
+      <div class="flex items-center justify-between gap-2 px-4 sm:px-5 py-3.5 border-b border-slate-200 dark:border-slate-800" style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px">
         <div class="min-w-0">
           <div class="flex items-center gap-2 flex-wrap">
             <h2 class="font-bold text-base">Snap Notes</h2>
@@ -2033,7 +2033,7 @@ body{padding-bottom:calc(74px + env(safe-area-inset-bottom))}
         <div style="display:flex;flex-wrap:wrap;align-items:center;gap:6px">
           <button type="button" data-open-help="notes" class="ps-help-btn" title="Snap Notes help" aria-label="Snap Notes help">?</button>
           <button id="snToggleListBtn" type="button" class="h-9 px-3 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-xs font-semibold">All Pages</button>
-          <button id="snTemplatesBtn" type="button" style="height:36px;padding:0 10px;border-radius:10px;border:1px solid #a5b4fc;background:#eef2ff;color:#3730a3;font-size:11px;font-weight:800;cursor:pointer">Templates</button><button id="snExportAllBtn" type="button" style="height:36px;padding:0 10px;border-radius:10px;border:1px solid #cbd5e1;background:#f8fafc;color:#0f172a;font-size:11px;font-weight:700;cursor:pointer">Export All</button><button id="snNewPageBtn" type="button" class="h-9 px-3 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold">+ New</button>
+          <button id="snTemplatesBtn" type="button" style="height:36px;padding:0 10px;border-radius:10px;border:1px solid #a5b4fc;background:#eef2ff;color:#3730a3;font-size:11px;font-weight:800;cursor:pointer">Templates</button><button id="snExportAllBtn" type="button" style="height:36px;padding:0 10px;border-radius:10px;border:1px solid #cbd5e1;background:#f8fafc;color:#0f172a;font-size:11px;font-weight:700;cursor:pointer">Export All</button><button id="snClearAllNotesBtn" type="button" style="height:36px;padding:0 10px;border-radius:10px;border:1px solid #fecaca;background:#fff7f7;color:#991b1b;font-size:11px;font-weight:700;cursor:pointer" title="Erase all Snap Notes">Clear All</button><button id="snNewPageBtn" type="button" class="h-9 px-3 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold">+ New</button>
           <button type="button" data-go-home="1" class="ps-home-btn" title="Back to Home screen" aria-label="Go to Home screen">🏠 Home</button> <button id="closeSnapNotesModalBtn" type="button" class="tap-target flex items-center justify-center rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800" aria-label="Close Snap Notes">
             <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" d="M18 6 6 18M6 6l12 12" /></svg>
           </button>
@@ -3880,6 +3880,79 @@ body{padding-bottom:calc(74px + env(safe-area-inset-bottom))}
         window.scrollTo({ top: 0, behavior: 'auto' });
         renderAll();
       }
+
+
+      // v16.9 independent section reset bridge (keeps Gemini API key untouched)
+      window.__psGetResetCounts = function() {
+        const notes = Array.isArray(data.notebookPages) ? data.notebookPages.length : 0;
+        const inbox = Array.isArray(data.unsortedInbox) ? data.unsortedInbox.length : 0;
+        const boxes = Array.isArray(data.boxes) ? data.boxes.length : 0;
+        const items = Array.isArray(data.items) ? data.items.length : 0;
+        const trained = Array.isArray(data.items) ? data.items.filter(x => x && (x.knownItem || x.isKnown || (Array.isArray(x.refHashes) && x.refHashes.length > 0))).length : 0;
+        const templates = Array.isArray(data.noteTemplates) ? data.noteTemplates.length : 0;
+        return { notes, inbox, boxes, items, trained, templates };
+      };
+      window.__psResetSection = function(section) {
+        if (!data || typeof data !== 'object') return false;
+        if (!Array.isArray(data.notebookPages)) data.notebookPages = [];
+        if (!Array.isArray(data.unsortedInbox)) data.unsortedInbox = [];
+        if (!Array.isArray(data.boxes)) data.boxes = [];
+        if (!Array.isArray(data.items)) data.items = [];
+        if (section === 'notes') {
+          data.notebookPages = [];
+          try { if (typeof activeSnapNoteId !== 'undefined') activeSnapNoteId = null; } catch (_) {}
+          try { if (typeof snListMode !== 'undefined') snListMode = false; } catch (_) {}
+        } else if (section === 'inbox') {
+          data.unsortedInbox = [];
+          try { if (typeof selectedInboxIds !== 'undefined' && selectedInboxIds && typeof selectedInboxIds.clear === 'function') selectedInboxIds.clear(); } catch (_) {}
+          try { if (typeof activeInboxDetailId !== 'undefined') activeInboxDetailId = null; } catch (_) {}
+        } else if (section === 'boxes_items') {
+          data.boxes = [];
+          data.items = [];
+          try { if (typeof ui !== 'undefined' && ui && ui.view === 'boxDetail') ui.view = 'boxes'; } catch (_) {}
+          try { if (typeof activeBoxId !== 'undefined') activeBoxId = null; } catch (_) {}
+          try { localStorage.removeItem('packsnap_scan_draft_v1'); } catch (_) {}
+        } else if (section === 'trained') {
+          data.items.forEach(x => {
+            if (!x) return;
+            if (x.knownItem) x.knownItem = false;
+            if (x.isKnown) x.isKnown = false;
+            if (Array.isArray(x.refHashes)) x.refHashes = [];
+          });
+        } else if (section === 'templates') {
+          data.noteTemplates = [];
+        } else if (section === 'all') {
+          data.notebookPages = [];
+          data.unsortedInbox = [];
+          data.boxes = [];
+          data.items = [];
+          data.noteTemplates = [];
+          try { if (typeof activeSnapNoteId !== 'undefined') activeSnapNoteId = null; } catch (_) {}
+          try { if (typeof snListMode !== 'undefined') snListMode = false; } catch (_) {}
+          try { if (typeof selectedInboxIds !== 'undefined' && selectedInboxIds && typeof selectedInboxIds.clear === 'function') selectedInboxIds.clear(); } catch (_) {}
+          try { if (typeof activeInboxDetailId !== 'undefined') activeInboxDetailId = null; } catch (_) {}
+          try { if (typeof ui !== 'undefined' && ui && ui.view === 'boxDetail') ui.view = 'boxes'; } catch (_) {}
+          try { if (typeof activeBoxId !== 'undefined') activeBoxId = null; } catch (_) {}
+          try { localStorage.removeItem('packsnap_scan_draft_v1'); } catch (_) {}
+          try { localStorage.removeItem('packsnap_qs_note_draft_v1'); } catch (_) {}
+        } else {
+          return false;
+        }
+        data.updatedAt = new Date().toISOString();
+        try { persistData(); } catch (e) { console.warn('persistData failed during reset:', e); }
+        try { renderAll(); } catch (_) {}
+        try { renderSnapNotesCard(); } catch (_) {}
+        try { renderInboxBanner(); } catch (_) {}
+        try {
+          const snM = document.getElementById('snapNotesModal');
+          if (snM && !snM.classList.contains('hidden')) renderSnapNotesModal();
+        } catch (_) {}
+        try {
+          const ibM = document.getElementById('inboxModal');
+          if (ibM && !ibM.classList.contains('hidden')) renderInboxModal();
+        } catch (_) {}
+        return true;
+      };
 
       function renderAll() {
         renderStats();
@@ -6570,7 +6643,7 @@ body{padding-bottom:calc(74px + env(safe-area-inset-bottom))}
         updateInboxSelectedBtn();
       }
 
-      // Unsorted Inbox Detail Sheet Controller (v16.8)
+      // Unsorted Inbox Detail Sheet Controller (v16.9)
       let activeInboxDetailId = null;
       let idDetailRec = null;
       let idDetailStream = null;
@@ -8093,7 +8166,7 @@ body{padding-bottom:calc(74px + env(safe-area-inset-bottom))}
       document.getElementById('openInboxBannerBtn').addEventListener('click', openInboxModal);
       document.getElementById('closeInboxModalBtn').addEventListener('click', closeInboxModal);
 
-      // PackSnap v16.8: Unsorted Inbox Detail Sheet & Bulk Select/Move/Delete wiring
+      // PackSnap v16.9: Unsorted Inbox Detail Sheet & Bulk Select/Move/Delete wiring
       (function wireV166Inbox() {
         const selAllBtn = document.getElementById('inboxSelectAllBtn');
         if (selAllBtn) selAllBtn.addEventListener('click', () => {
@@ -8834,7 +8907,7 @@ body{padding-bottom:calc(74px + env(safe-area-inset-bottom))}
       }
 
 
-      // PackSnap v16.8: Tripod Mode Voice Notes (Text + Raw Audio, iPhone audio/mp4 & Android audio/webm)
+      // PackSnap v16.9: Tripod Mode Voice Notes (Text + Raw Audio, iPhone audio/mp4 & Android audio/webm)
       const TP_NOTE_MODES = ['both', 'text', 'audio'];
       const TP_NOTE_MODE_LABELS = {
         both: 'Note: Text + Audio',
@@ -9738,7 +9811,7 @@ body{padding-bottom:calc(74px + env(safe-area-inset-bottom))}
       document.getElementById('homeTripodModeBtn').addEventListener('click', openTripodModal);
       document.getElementById('closeTripodModalBtn').addEventListener('click', closeTripodModal);
 
-      // PackSnap v16.8: Wire Tripod Mode 🎙 Note & Note Mode buttons + Edit Item Delete Audio button
+      // PackSnap v16.9: Wire Tripod Mode 🎙 Note & Note Mode buttons + Edit Item Delete Audio button
       (function wireV165VoiceNoteUI() {
         const vnBtn = document.getElementById('tpVoiceNoteBtn');
         if (vnBtn) {
@@ -9945,7 +10018,7 @@ body{padding-bottom:calc(74px + env(safe-area-inset-bottom))}
         <div>
           <div class="flex items-center gap-2">
             <h2 class="text-base font-extrabold text-slate-900 dark:text-white">PackSnap Quick Guide</h2>
-            <span class="text-[10px] font-bold px-1.5 py-0.5 rounded bg-brand-50 dark:bg-indigo-500/20 text-brand-700 dark:text-indigo-200">v16.8 iPhone</span>
+            <span class="text-[10px] font-bold px-1.5 py-0.5 rounded bg-brand-50 dark:bg-indigo-500/20 text-brand-700 dark:text-indigo-200">v16.9 iPhone</span>
           </div>
           <p class="text-[11px] text-slate-500 dark:text-slate-400">100% offline plain-English instructions &amp; cheat sheet</p>
         </div>
@@ -9953,13 +10026,13 @@ body{padding-bottom:calc(74px + env(safe-area-inset-bottom))}
       </div>
       <div class="p-4 overflow-y-auto space-y-2.5">
         <div class="p-3 rounded-xl bg-indigo-50 dark:bg-indigo-950/50 border border-indigo-200 dark:border-indigo-800/70 text-xs text-indigo-900 dark:text-indigo-100">
-          <strong>Your Build: v16.8 iPhone (Safari)</strong> — Tuned with <code>webkitSpeechRecognition</code>, a large <strong>Tap to Speak / Resume</strong> bar if Safari pauses listening, <code>audio/mp4</code> voice memos, inline camera safety (<code>playsinline muted</code>), and iOS notch/home-bar safe-area padding.
+          <strong>Your Build: v16.9 iPhone (Safari)</strong> — Tuned with <code>webkitSpeechRecognition</code>, a large <strong>Tap to Speak / Resume</strong> bar if Safari pauses listening, <code>audio/mp4</code> voice memos, inline camera safety (<code>playsinline muted</code>), and iOS notch/home-bar safe-area padding.
         </div>
 
         <details data-help-sec="home">
           <summary>Home Screen Map</summary>
           <div class="ps-help-body space-y-1.5">
-            <p>• Use the 4-tab bottom bar (<strong>Boxes</strong>, <strong>Capture</strong>, <strong>Notes</strong>, <strong>Tools</strong>). Check the top badge (<strong>v16.8 iPhone</strong>) and the save pill: <strong>Saving…</strong> / <strong>Saved on device</strong>.</p>
+            <p>• Use the 4-tab bottom bar (<strong>Boxes</strong>, <strong>Capture</strong>, <strong>Notes</strong>, <strong>Tools</strong>). Check the top badge (<strong>v16.9 iPhone</strong>) and the save pill: <strong>Saving…</strong> / <strong>Saved on device</strong>.</p>
             <p>• Use <strong>Quick Snap</strong> for instant camera capture, <strong>Tripod Mode</strong> for hands-free voice packing, <strong>Scan Items</strong> for multi-photo/video scanning, and <strong>New Box</strong> to create storage bins.</p>
             <p>• Tap <strong>Backup</strong> in the top header anytime to download a JSON backup file.</p>
           </div>
@@ -10199,6 +10272,35 @@ body{padding-bottom:calc(74px + env(safe-area-inset-bottom))}
       <div class="v15-tool-card space-y-1.5">
         <div class="text-xs font-extrabold uppercase tracking-wider text-slate-500 dark:text-slate-400">On-Device Storage</div>
         <div id="v15StorageSummary" class="text-xs text-slate-600 dark:text-slate-300 leading-relaxed">Checking local storage…</div>
+      </div>
+
+      <div id="psResetCard" style="margin-top:12px;padding:12px;border-radius:16px;border:1px solid #fecaca;background:#fff7f7">
+        <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:6px">
+          <div style="font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:.05em;color:#991b1b">&#129529; Clear Test Data / Start Fresh</div>
+          <button id="psResetRefreshCountsBtn" type="button" style="font-size:11px;font-weight:700;padding:3px 8px;border-radius:8px;border:1px solid #fecaca;background:#fff;color:#991b1b;cursor:pointer">Refresh</button>
+        </div>
+        <p style="font-size:11px;color:#7f1d1d;margin:0 0 10px 0;line-height:1.4">Erase one section at a time to clear out test data. Your saved <b>Gemini API key is always kept</b>.</p>
+        <div style="display:grid;grid-template-columns:1fr;gap:7px">
+          <button id="psResetNotesBtn" type="button" style="width:100%;display:flex;align-items:center;justify-content:space-between;padding:9px 11px;border-radius:11px;border:1px solid #fca5a5;background:#fff;color:#7f1d1d;font-size:12px;font-weight:700;cursor:pointer">
+            <span>Clear All Snap Notes</span><span id="psResetNotesCnt" style="font-size:11px;font-weight:800;color:#b91c1c">0</span>
+          </button>
+          <button id="psResetInboxBtn" type="button" style="width:100%;display:flex;align-items:center;justify-content:space-between;padding:9px 11px;border-radius:11px;border:1px solid #fca5a5;background:#fff;color:#7f1d1d;font-size:12px;font-weight:700;cursor:pointer">
+            <span>Clear All Unsorted Inbox Snaps</span><span id="psResetInboxCnt" style="font-size:11px;font-weight:800;color:#b91c1c">0</span>
+          </button>
+          <button id="psResetBoxesItemsBtn" type="button" style="width:100%;display:flex;align-items:center;justify-content:space-between;padding:9px 11px;border-radius:11px;border:1px solid #fca5a5;background:#fff;color:#7f1d1d;font-size:12px;font-weight:700;cursor:pointer">
+            <span>Clear All Boxes &amp; Items</span><span id="psResetBoxesItemsCnt" style="font-size:11px;font-weight:800;color:#b91c1c">0 boxes / 0 items</span>
+          </button>
+          <button id="psResetTrainedBtn" type="button" style="width:100%;display:flex;align-items:center;justify-content:space-between;padding:9px 11px;border-radius:11px;border:1px solid #fca5a5;background:#fff;color:#7f1d1d;font-size:12px;font-weight:700;cursor:pointer">
+            <span>Clear Trained Offline Items</span><span id="psResetTrainedCnt" style="font-size:11px;font-weight:800;color:#b91c1c">0</span>
+          </button>
+          <button id="psResetTemplatesBtn" type="button" style="width:100%;display:flex;align-items:center;justify-content:space-between;padding:9px 11px;border-radius:11px;border:1px solid #fca5a5;background:#fff;color:#7f1d1d;font-size:12px;font-weight:700;cursor:pointer">
+            <span>Clear Custom Note Templates</span><span id="psResetTemplatesCnt" style="font-size:11px;font-weight:800;color:#b91c1c">0</span>
+          </button>
+          <button id="psResetAllBtn" type="button" style="width:100%;margin-top:4px;padding:10px 12px;border-radius:11px;border:1px solid #991b1b;background:#b91c1c;color:#fff;font-size:12px;font-weight:800;cursor:pointer">
+            Reset Everything (Start Fresh — Keeps API Key)
+          </button>
+        </div>
+        <div id="psResetStatusMsg" style="margin-top:8px;font-size:11px;font-weight:700;color:#166534;min-height:14px"></div>
       </div>
     </div>
   </section>
@@ -10849,7 +10951,7 @@ body{padding-bottom:calc(74px + env(safe-area-inset-bottom))}
   </div>
 
 <script>
-      // PackSnap v16.8: Ensure Capture tab Offline Match & Teach Item buttons are always wired after DOM elements exist
+      // PackSnap v16.9: Ensure Capture tab Offline Match & Teach Item buttons are always wired after DOM elements exist
       (function wireLateV16Buttons() {
         const idBtn = document.getElementById('v162IdentifyBtn');
         if (idBtn && !idBtn.dataset.v164Wired) {
@@ -10869,7 +10971,7 @@ body{padding-bottom:calc(74px + env(safe-area-inset-bottom))}
 </script>
 
 <script>
-// PackSnap v16.8 — Gemini Audio Transcription + One-Tap Share/Export Engine
+// PackSnap v16.9 — Gemini Audio Transcription + One-Tap Share/Export Engine
 (function() {
   function readSavedApiKey() {
     try {
@@ -11136,7 +11238,7 @@ body{padding-bottom:calc(74px + env(safe-area-inset-bottom))}
 })();
 </script>
 
-  <!-- MODAL: Snap Notes Templates (v16.8) -->
+  <!-- MODAL: Snap Notes Templates (v16.9) -->
   <div id="psTemplatesModal" class="hidden fixed inset-0 bg-slate-950/75 backdrop-blur-sm flex items-center justify-center p-3" style="z-index:118">
     <div style="background:#ffffff;border-radius:20px;width:100%;max-width:460px;max-height:90vh;display:flex;flex-direction:column;overflow:hidden;box-shadow:0 20px 50px rgba(0,0,0,0.45);border:1px solid #e2e8f0">
       <div style="display:flex;align-items:center;justify-content:space-between;padding:12px 16px;border-bottom:1px solid #e2e8f0">
@@ -11177,7 +11279,7 @@ body{padding-bottom:calc(74px + env(safe-area-inset-bottom))}
   </div>
 
 <script>
-// PackSnap v16.8 — Snap Notes Templates & Live Checkboxes
+// PackSnap v16.9 — Snap Notes Templates & Live Checkboxes
 (function() {
   const BUILTIN_TEMPLATES = [
     {
@@ -11277,12 +11379,16 @@ body{padding-bottom:calc(74px + env(safe-area-inset-bottom))}
     }
     itemsEl.innerHTML = '';
     checkLines.forEach(item => {
-      const row = document.createElement('label');
-      row.style.cssText = 'display:flex;align-items:center;gap:8px;padding:6px 8px;border-radius:8px;background:#ffffff;border:1px solid #e2e8f0;cursor:pointer;font-size:12px;color:' + (item.checked ? '#64748b' : '#0f172a');
+      const row = document.createElement('div');
+      row.dataset.clRow = '1';
+      row.style.cssText = 'display:flex;align-items:center;gap:6px;padding:6px 8px;border-radius:8px;background:#ffffff;border:1px solid #e2e8f0;font-size:12px;color:' + (item.checked ? '#64748b' : '#0f172a');
+
+      const lbl = document.createElement('label');
+      lbl.style.cssText = 'display:flex;align-items:center;gap:8px;flex:1;min-width:0;cursor:pointer';
       const cb = document.createElement('input');
       cb.type = 'checkbox';
       cb.checked = item.checked;
-      cb.style.cssText = 'width:16px;height:16px;accent-color:#059669;cursor:pointer';
+      cb.style.cssText = 'width:18px;height:18px;accent-color:#059669;cursor:pointer;flex-shrink:0';
       cb.addEventListener('change', () => {
         const curLines = String(bodyEl.value || '').split(/\r?\n/);
         curLines[item.lineIdx] = `- [${cb.checked ? 'x' : ' '}] ${item.text}`;
@@ -11292,9 +11398,72 @@ body{padding-bottom:calc(74px + env(safe-area-inset-bottom))}
       });
       const span = document.createElement('span');
       span.textContent = item.text;
-      if (item.checked) span.style.textDecoration = 'line-through';
-      row.appendChild(cb);
-      row.appendChild(span);
+      span.style.cssText = 'flex:1;min-width:0;word-break:break-word;' + (item.checked ? 'text-decoration:line-through;' : '');
+      lbl.appendChild(cb);
+      lbl.appendChild(span);
+
+      const editBtn = document.createElement('button');
+      editBtn.type = 'button';
+      editBtn.className = 'sn-cl-edit-btn';
+      editBtn.textContent = 'Edit';
+      editBtn.setAttribute('aria-label', 'Edit checklist item');
+      editBtn.style.cssText = 'height:28px;padding:0 8px;border-radius:7px;border:1px solid #cbd5e1;background:#f8fafc;color:#334155;font-size:11px;font-weight:700;cursor:pointer;flex-shrink:0';
+      editBtn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        row.innerHTML = '';
+        const inp = document.createElement('input');
+        inp.type = 'text';
+        inp.value = item.text;
+        inp.className = 'sn-cl-edit-input';
+        inp.style.cssText = 'flex:1;min-width:0;height:30px;padding:0 8px;border-radius:7px;border:1px solid #6366f1;background:#ffffff;color:#0f172a;font-size:12px';
+        const saveBtn = document.createElement('button');
+        saveBtn.type = 'button';
+        saveBtn.className = 'sn-cl-save-btn';
+        saveBtn.textContent = 'Save';
+        saveBtn.style.cssText = 'height:30px;padding:0 9px;border-radius:7px;border:none;background:#059669;color:#ffffff;font-size:11px;font-weight:800;cursor:pointer;flex-shrink:0';
+        const cancelBtn = document.createElement('button');
+        cancelBtn.type = 'button';
+        cancelBtn.textContent = 'Cancel';
+        cancelBtn.style.cssText = 'height:30px;padding:0 7px;border-radius:7px;border:1px solid #cbd5e1;background:#f8fafc;color:#475569;font-size:11px;font-weight:700;cursor:pointer;flex-shrink:0';
+        const commitEdit = () => {
+          const updated = inp.value.trim();
+          if (!updated) { renderChecklistFromTextarea(); return; }
+          const curLines = String(bodyEl.value || '').split(/\r?\n/);
+          curLines[item.lineIdx] = `- [${item.checked ? 'x' : ' '}] ${updated}`;
+          bodyEl.value = curLines.join('\n');
+          bodyEl.dispatchEvent(new Event('input', { bubbles: true }));
+          renderChecklistFromTextarea();
+        };
+        saveBtn.addEventListener('click', commitEdit);
+        cancelBtn.addEventListener('click', renderChecklistFromTextarea);
+        inp.addEventListener('keydown', (ev) => {
+          if (ev.key === 'Enter') { ev.preventDefault(); commitEdit(); }
+          if (ev.key === 'Escape') { ev.preventDefault(); renderChecklistFromTextarea(); }
+        });
+        row.appendChild(inp);
+        row.appendChild(saveBtn);
+        row.appendChild(cancelBtn);
+        setTimeout(() => inp.focus(), 20);
+      });
+
+      const delBtn = document.createElement('button');
+      delBtn.type = 'button';
+      delBtn.className = 'sn-cl-del-btn';
+      delBtn.textContent = '×';
+      delBtn.setAttribute('aria-label', 'Delete checklist item');
+      delBtn.style.cssText = 'width:28px;height:28px;border-radius:7px;border:1px solid #fecdd3;background:#fff1f2;color:#be123c;font-size:16px;font-weight:800;line-height:1;display:flex;align-items:center;justify-content:center;cursor:pointer;flex-shrink:0';
+      delBtn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        const curLines = String(bodyEl.value || '').split(/\r?\n/);
+        curLines.splice(item.lineIdx, 1);
+        bodyEl.value = curLines.join('\n');
+        bodyEl.dispatchEvent(new Event('input', { bubbles: true }));
+        renderChecklistFromTextarea();
+      });
+
+      row.appendChild(lbl);
+      row.appendChild(editBtn);
+      row.appendChild(delBtn);
       itemsEl.appendChild(row);
     });
   }
@@ -11349,6 +11518,24 @@ body{padding-bottom:calc(74px + env(safe-area-inset-bottom))}
         useBtn.style.cssText = 'flex:1;text-align:left;background:none;border:none;cursor:pointer;padding:0';
         useBtn.innerHTML = `<div style="font-size:12px;font-weight:800;color:#0f172a">${tpl.title}</div><div style="font-size:10px;color:#64748b">${tpl.type === 'checklist' ? 'Checklist' : 'Text Note'}</div>`;
         useBtn.addEventListener('click', () => applyTemplateToNewNote(tpl));
+        const editTplBtn = document.createElement('button');
+        editTplBtn.type = 'button';
+        editTplBtn.textContent = 'Edit';
+        editTplBtn.className = 'tpl-edit-btn';
+        editTplBtn.style.cssText = 'padding:4px 8px;border-radius:8px;border:1px solid #cbd5e1;background:#f8fafc;color:#334155;font-size:11px;font-weight:700;cursor:pointer';
+        editTplBtn.addEventListener('click', () => {
+          window.__editingTplId = tpl.id;
+          const tInp = document.getElementById('tplNewTitleInput');
+          const ySel = document.getElementById('tplNewTypeSelect');
+          const bInp = document.getElementById('tplNewBodyInput');
+          const cBtn = document.getElementById('tplCreateBtn');
+          if (tInp) tInp.value = tpl.title || '';
+          if (ySel) ySel.value = tpl.type || 'checklist';
+          if (bInp) bInp.value = tpl.body || '';
+          if (cBtn) cBtn.textContent = 'Update Template';
+          setTplStatus(`Editing "${tpl.title}" — tap Update Template when done.`);
+        });
+
         const delBtn = document.createElement('button');
         delBtn.type = 'button';
         delBtn.textContent = 'Delete';
@@ -11357,9 +11544,15 @@ body{padding-bottom:calc(74px + env(safe-area-inset-bottom))}
           const cur = await readDbState();
           cur.noteTemplates = (cur.noteTemplates || []).filter(x => x.id !== tpl.id);
           await writeDbState(cur);
+          if (window.__editingTplId === tpl.id) {
+            window.__editingTplId = null;
+            const cBtn = document.getElementById('tplCreateBtn');
+            if (cBtn) cBtn.textContent = 'Save Custom Template';
+          }
           renderTemplatesModal();
         });
         row.appendChild(useBtn);
+        row.appendChild(editTplBtn);
         row.appendChild(delBtn);
         custWrap.appendChild(row);
       });
@@ -11411,11 +11604,30 @@ body{padding-bottom:calc(74px + env(safe-area-inset-bottom))}
     if (!title) { setTplStatus('Please enter a template name.', true); return; }
     const st = await readDbState();
     if (!Array.isArray(st.noteTemplates)) st.noteTemplates = [];
+    const formattedBody = formatChecklistBody(rawBody, type === 'checklist');
+    if (window.__editingTplId) {
+      const existing = st.noteTemplates.find(x => x.id === window.__editingTplId);
+      if (existing) {
+        existing.title = title;
+        existing.type = type;
+        existing.body = formattedBody;
+        existing.updatedAt = new Date().toISOString();
+      }
+      window.__editingTplId = null;
+      const cBtn = document.getElementById('tplCreateBtn');
+      if (cBtn) cBtn.textContent = 'Save Custom Template';
+      await writeDbState(st);
+      document.getElementById('tplNewTitleInput').value = '';
+      document.getElementById('tplNewBodyInput').value = '';
+      setTplStatus(`Updated template "${title}"!`);
+      renderTemplatesModal();
+      return;
+    }
     st.noteTemplates.unshift({
       id: 'tpl_' + Date.now(),
       title,
       type,
-      body: formatChecklistBody(rawBody, type === 'checklist'),
+      body: formattedBody,
       createdAt: new Date().toISOString()
     });
     await writeDbState(st);
@@ -11482,6 +11694,184 @@ body{padding-bottom:calc(74px + env(safe-area-inset-bottom))}
     el.addEventListener('click', () => setTimeout(renderChecklistFromTextarea, 180));
   });
   setTimeout(renderChecklistFromTextarea, 400);
+})();
+</script>
+
+
+<script>
+(function() {
+  function readDbStateForReset() {
+    return new Promise(resolve => {
+      try {
+        const req = indexedDB.open('packsnap_db');
+        req.onerror = () => resolve({});
+        req.onsuccess = () => {
+          const db = req.result;
+          try {
+            const tx = db.transaction('app_state', 'readonly');
+            const get = tx.objectStore('app_state').get('state_v1');
+            get.onsuccess = () => resolve(get.result || {});
+            get.onerror = () => resolve({});
+          } catch (_) { resolve({}); }
+        };
+      } catch (_) { resolve({}); }
+    });
+  }
+
+  function writeDbStateForReset(st) {
+    return new Promise(resolve => {
+      try {
+        const req = indexedDB.open('packsnap_db');
+        req.onerror = () => resolve(false);
+        req.onsuccess = () => {
+          const db = req.result;
+          try {
+            const tx = db.transaction('app_state', 'readwrite');
+            tx.objectStore('app_state').put(st, 'state_v1');
+            tx.oncomplete = () => resolve(true);
+            tx.onerror = () => resolve(false);
+          } catch (_) { resolve(false); }
+        };
+      } catch (_) { resolve(false); }
+    });
+  }
+
+  function getCustomTemplatesSync(st) {
+    return (st && Array.isArray(st.noteTemplates)) ? st.noteTemplates : [];
+  }
+
+  async function getAllResetCounts() {
+    const c = (typeof window.__psGetResetCounts === 'function')
+      ? window.__psGetResetCounts()
+      : { notes: 0, inbox: 0, boxes: 0, items: 0, trained: 0, templates: 0 };
+    const st = await readDbStateForReset();
+    const dbTemplates = getCustomTemplatesSync(st).length;
+    c.templates = Math.max(c.templates || 0, dbTemplates);
+    return c;
+  }
+
+  async function refreshResetCountsUI() {
+    const c = await getAllResetCounts();
+    const set = (id, txt) => { const el = document.getElementById(id); if (el) el.textContent = txt; };
+    set('psResetNotesCnt', String(c.notes));
+    set('psResetInboxCnt', String(c.inbox));
+    set('psResetBoxesItemsCnt', c.boxes + ' boxes / ' + c.items + ' items');
+    set('psResetTrainedCnt', String(c.trained));
+    set('psResetTemplatesCnt', String(c.templates));
+  }
+
+  function showResetStatus(msg) {
+    const el = document.getElementById('psResetStatusMsg');
+    if (el) el.textContent = msg;
+  }
+
+  async function performSectionReset(section) {
+    const c = await getAllResetCounts();
+    let msg = '';
+    if (section === 'notes') {
+      msg = 'Erase ALL ' + c.notes + ' Snap Notes / memos / checklists?\n\nBoxes, items, unsorted inbox, trained items, custom templates, and your Gemini API key will stay untouched.';
+    } else if (section === 'inbox') {
+      msg = 'Erase ALL ' + c.inbox + ' Unsorted Inbox snaps?\n\nSnap Notes, boxes, items, trained items, custom templates, and your Gemini API key will stay untouched.';
+    } else if (section === 'boxes_items') {
+      msg = 'Erase ALL ' + c.boxes + ' boxes and ' + c.items + ' inventory items?\n\nSnap Notes, custom templates, and your Gemini API key will stay untouched.';
+    } else if (section === 'trained') {
+      msg = 'Clear offline recognition training samples from ' + c.trained + ' item(s)?\n\nYour boxes, items, Snap Notes, custom templates, and Gemini API key will stay untouched.';
+    } else if (section === 'templates') {
+      msg = 'Delete ALL ' + c.templates + ' custom note template(s)?\n\nThe 4 built-in starter templates, your Snap Notes, boxes, items, and Gemini API key will stay untouched.';
+    } else if (section === 'all') {
+      msg = 'RESET EVERYTHING & START FRESH?\n\nThis will erase:\n• ' + c.notes + ' Snap Notes\n• ' + c.inbox + ' Unsorted Inbox snaps\n• ' + c.boxes + ' boxes & ' + c.items + ' items\n• ' + c.trained + ' trained offline items\n• ' + c.templates + ' custom note templates\n\nYour saved Gemini API key WILL be kept.';
+    } else {
+      return false;
+    }
+
+    if (!window.confirm(msg)) return false;
+
+    // 1. Update IndexedDB state directly (ensures noteTemplates & anything else are wiped cleanly)
+    const st = await readDbStateForReset();
+    if (st && typeof st === 'object') {
+      if (section === 'notes') st.notebookPages = [];
+      if (section === 'inbox') st.unsortedInbox = [];
+      if (section === 'boxes_items') { st.boxes = []; st.items = []; }
+      if (section === 'trained' && Array.isArray(st.items)) {
+        st.items.forEach(x => {
+          if (!x) return;
+          if (x.knownItem) x.knownItem = false;
+          if (x.isKnown) x.isKnown = false;
+          if (Array.isArray(x.refHashes)) x.refHashes = [];
+        });
+      }
+      if (section === 'templates') st.noteTemplates = [];
+      if (section === 'all') {
+        st.notebookPages = [];
+        st.unsortedInbox = [];
+        st.boxes = [];
+        st.items = [];
+        st.noteTemplates = [];
+      }
+      st.updatedAt = new Date().toISOString();
+      await writeDbStateForReset(st);
+    }
+
+    // 2. Update in-memory app state & persist via main IIFE bridge
+    if (typeof window.__psResetSection === 'function') {
+      window.__psResetSection(section);
+    }
+
+    // 3. Re-render Templates modal list if open
+    try {
+      const tm = document.getElementById('psTemplatesModal');
+      if (tm && !tm.classList.contains('hidden')) {
+        const cl = document.getElementById('tplCustomList');
+        if (cl && (section === 'templates' || section === 'all')) {
+          cl.innerHTML = '<div style="font-size:12px;color:#64748b;padding:6px 0">No custom templates yet.</div>';
+        }
+      }
+    } catch (_) {}
+
+    // 4. Refresh UI badges & confirm message
+    await refreshResetCountsUI();
+    const labels = {
+      notes: 'All Snap Notes cleared. Other sections & API key kept.',
+      inbox: 'All Unsorted Inbox snaps cleared. Other sections & API key kept.',
+      boxes_items: 'All Boxes & Items cleared. Snap Notes & API key kept.',
+      trained: 'Trained offline recognition samples cleared.',
+      templates: 'All custom note templates cleared (4 built-in starters kept).',
+      all: 'Fresh start complete! All test data erased; Gemini API key kept.'
+    };
+    showResetStatus(labels[section] || 'Done.');
+    return true;
+  }
+
+  window.psResetSectionWithConfirm = performSectionReset;
+  window.psRefreshResetCounts = refreshResetCountsUI;
+
+  function wireResetControls() {
+    const bind = (id, fn) => {
+      const el = document.getElementById(id);
+      if (el && !el.dataset.psResetBound) {
+        el.dataset.psResetBound = '1';
+        el.addEventListener('click', fn);
+      }
+    };
+    bind('psResetRefreshCountsBtn', () => refreshResetCountsUI());
+    bind('psResetNotesBtn', () => performSectionReset('notes'));
+    bind('psResetInboxBtn', () => performSectionReset('inbox'));
+    bind('psResetBoxesItemsBtn', () => performSectionReset('boxes_items'));
+    bind('psResetTrainedBtn', () => performSectionReset('trained'));
+    bind('psResetTemplatesBtn', () => performSectionReset('templates'));
+    bind('psResetAllBtn', () => performSectionReset('all'));
+    bind('snClearAllNotesBtn', () => performSectionReset('notes'));
+    bind('inboxClearAllBtn', () => performSectionReset('inbox'));
+    bind('v15NavTools', () => setTimeout(refreshResetCountsUI, 120));
+    refreshResetCountsUI();
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', wireResetControls);
+  } else {
+    wireResetControls();
+  }
+  setTimeout(wireResetControls, 500);
 })();
 </script>
 
